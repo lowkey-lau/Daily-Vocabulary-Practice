@@ -8,7 +8,10 @@
 | `avatar-512.png` | 高清主图 / 备份 |
 | `avatar-b-144.png` | 备选 B：米色底 + 玉色圆 |
 | `avatar-c-144.png` | 备选 C：米色底 + 玉色圆角方块 |
+| `avatar-ciyi-144.png` | 「忆」字版，匹配「词忆小工具」 |
+| `avatar-ciyi-512.png` | 「忆」字版高清主图 |
 | `contact-sheet.png` | A / B / C 三版对比 |
+| `avatar-name-compare.png` | 「乡」vs「忆」对比 |
 | `circle-preview.png` | 微信圆形头像预览 |
 
 **推荐 A 版**：玉色底 + 米白「乡」+ 金色声波 + 珊瑚点。
