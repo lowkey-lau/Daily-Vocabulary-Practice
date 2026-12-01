@@ -1,8 +1,7 @@
 <view class="page record-page">
-  <view class="record-top row-between">
-    <view class="back-btn" bindtap="goBack">‹</view>
-    <text class="record-title">长辈录音</text>
-    <text class="record-count">{{index + 1}} / {{total}}</text>
+  <view class="record-step row-between">
+    <text class="record-step-text">第 {{index + 1}} / {{total}} 个词</text>
+    <text class="record-step-text">按家里的读法</text>
   </view>
 
   <view class="progress-track record-track">
@@ -10,6 +9,27 @@
   </view>
 
   <view class="stage-pill" wx:if="{{word}}">{{word.stageLabel}}</view>
+
+  <view class="voice-picker" wx:if="{{voices.length}}">
+    <view class="row-between">
+      <text class="voice-picker-label">录音音色</text>
+      <text class="voice-picker-current">{{voiceLabel}}</text>
+    </view>
+    <view class="voice-chips">
+      <view
+        class="voice-chip {{voiceId === item.id ? 'is-active' : ''}}"
+        wx:for="{{voices}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onVoiceChange"
+      >
+        {{item.label}}
+      </view>
+    </view>
+    <text class="voice-picker-note">
+      不同音色分开保存，不会互相覆盖。
+    </text>
+  </view>
 
   <view class="card word-card" wx:if="{{word}}">
     <text class="word-hint">请用家里的说法读一遍</text>
@@ -77,6 +97,14 @@
       按住麦克风可重录，或直接保存
     </text>
     <text class="record-tip" wx:else>按住说话，松开结束</text>
+
+    <view
+      class="record-stop-btn"
+      wx:if="{{isRecording}}"
+      catchtap="stopRecording"
+    >
+      停止录音
+    </view>
   </view>
 
   <view class="record-actions" wx:if="{{hasTake && !isRecording}}">

@@ -1,8 +1,12 @@
-import { WORDS, Word } from '../../data/words';
+import { Word } from '../../data/words';
 import {
+  FamilyVoice,
+  getFamilyWords,
   deleteAudioFile,
-  getFamilyOverview,
+  getDefaultVoiceId,
   getRecording,
+  getVoiceLabel,
+  getVoices,
   saveRecording,
   saveRecordingFile,
 } from '../../services/family-store';
@@ -13,7 +17,7 @@ Page({
   data: {
     word: null as Word | null,
     index: 0,
-    total: WORDS.length,
+    total: 0,
     recordedCount: 0,
     progressPercent: 0,
     isRecording: false,
@@ -26,9 +30,15 @@ Page({
     localTerm: '',
     permissionDenied: false,
     permissionChecked: false,
+    permissionGranted: false,
     lastWord: false,
+    voices: [] as FamilyVoice[],
+    voiceId: '',
+    voiceLabel: '',
   },
 
+  words: [] as Word[],
+  libraryId: '',
   recorder: null as any,
   audioCtx: null as any,
   timer: null as any,
@@ -42,19 +52,38 @@ Page({
   pendingPath: '',
   savedPath: '',
   unloaded: false,
+  currentVoiceId: '',
+  permissionRequesting: false,
 
   onLoad(options: Record<string, string>) {
-    wx.setNavigationBarTitle({ title: '长辈录音' });
+    wx.setNavigationBarTitle({ title: '家庭录音' });
+    this.libraryId = options.libraryId || '';
+    this.words = getFamilyWords(this.libraryId || undefined);
+    if (!this.words.length) {
+      wx.showToast({ title: '先给词库添加几个词', icon: 'none' });
+      wx.redirectTo({ url: '/pages/family-library/index' });
+      return;
+    }
+    const voices = getVoices();
+    const voiceId = getDefaultVoiceId();
+    this.currentVoiceId = voiceId;
+    this.setData({
+      voices,
+      voiceId,
+      voiceLabel: getVoiceLabel(voiceId),
+    });
     this.unloaded = false;
     this.initRecorder();
     this.preparePermission();
 
     let startIndex = 0;
     if (options.wordId) {
-      const found = WORDS.findIndex((w) => w.id === options.wordId);
+      const found = this.words.findIndex((w) => w.id === options.wordId);
       if (found >= 0) startIndex = found;
     } else {
-      const firstUnrecorded = WORDS.findIndex((w) => !getRecording(w.id));
+      const firstUnrecorded = this.words.findIndex(
+        (w) => !getRecording(w.id, this.currentVoiceId)
+      );
       if (firstUnrecorded >= 0) startIndex = firstUnrecorded;
     }
     this.loadWord(startIndex);
@@ -66,7 +95,12 @@ Page({
     }
   },
 
+  onHide() {
+    this.stopForLifecycle();
+  },
+
   onUnload() {
+    this.stopForLifecycle();
     this.unloaded = true;
     this.holding = false;
     this.recordingActive = false;
@@ -82,6 +116,25 @@ Page({
     if (this.pendingPath && this.pendingPath !== this.savedPath) {
       deleteAudioFile(this.pendingPath);
     }
+  },
+
+  stopForLifecycle() {
+    if (this.recordingActive || this.data.isRecording) {
+      this.recordingActive = false;
+      this.holding = false;
+      this.cancelRecording = true;
+      this.willCancelFlag = false;
+      this.clearTimer();
+      this.setData({ isRecording: false, pressing: false, willCancel: false });
+      if (this.recorder) {
+        try {
+          this.recorder.stop();
+        } catch (err) {
+          // 忽略生命周期停止失败。
+        }
+      }
+    }
+    this.stopPlayback();
   },
 
   initRecorder() {
@@ -106,21 +159,26 @@ Page({
       success: (res) => {
         const auth = res.authSetting['scope.record'];
         if (auth === true) {
-          this.setData({ permissionDenied: false, permissionChecked: true });
+          this.setData({
+            permissionGranted: true,
+            permissionDenied: false,
+            permissionChecked: true,
+          });
           return;
         }
         if (auth === false) {
-          this.setData({ permissionDenied: true, permissionChecked: true });
+          this.setData({
+            permissionGranted: false,
+            permissionDenied: true,
+            permissionChecked: true,
+          });
           return;
         }
-        wx.authorize({
-          scope: 'scope.record',
-          success: () => {
-            this.setData({ permissionDenied: false, permissionChecked: true });
-          },
-          fail: () => {
-            this.setData({ permissionDenied: true, permissionChecked: true });
-          },
+        // 不在页面加载时弹授权框，等用户真正按住录音再请求。
+        this.setData({
+          permissionGranted: false,
+          permissionDenied: false,
+          permissionChecked: true,
         });
       },
       fail: () => {
@@ -129,20 +187,46 @@ Page({
     });
   },
 
+  requestPermission() {
+    if (this.permissionRequesting) return;
+    this.permissionRequesting = true;
+    wx.authorize({
+      scope: 'scope.record',
+      success: () => {
+        this.setData({
+          permissionGranted: true,
+          permissionDenied: false,
+          permissionChecked: true,
+        });
+        wx.showToast({ title: '已授权，请再按住录音', icon: 'none' });
+      },
+      fail: () => {
+        this.setData({
+          permissionGranted: false,
+          permissionDenied: true,
+          permissionChecked: true,
+        });
+      },
+      complete: () => {
+        this.permissionRequesting = false;
+      },
+    });
+  },
+
   openSettings() {
     wx.openSetting({
       success: (res) => {
         if (res.authSetting['scope.record']) {
-          this.setData({ permissionDenied: false });
+          this.setData({ permissionGranted: true, permissionDenied: false });
         }
       },
     });
   },
 
   loadWord(index: number) {
-    const word = WORDS[index];
+    const word = this.words[index];
     if (!word) return;
-    const existing = getRecording(word.id);
+    const existing = getRecording(word.id, this.currentVoiceId);
     this.holding = false;
     this.recordingActive = false;
     this.cancelRecording = false;
@@ -153,9 +237,9 @@ Page({
     this.setData({
       word,
       index,
-      total: WORDS.length,
-      recordedCount: getFamilyOverview().recordedCount,
-      progressPercent: Math.round(((index + 1) / WORDS.length) * 100),
+      total: this.words.length,
+      recordedCount: getFamilyWords(this.libraryId || undefined).filter((word) => Boolean(getRecording(word.id))).length,
+      progressPercent: Math.round(((index + 1) / this.words.length) * 100),
       isRecording: false,
       isPlaying: false,
       pressing: false,
@@ -164,8 +248,24 @@ Page({
       seconds: existing ? existing.duration : 0,
       audioPath: existing ? existing.audioPath : '',
       localTerm: existing ? existing.localTerm : '',
-      lastWord: index === WORDS.length - 1,
+      lastWord: index === this.words.length - 1,
     });
+  },
+
+  onVoiceChange(event: WechatMiniprogram.TouchEvent) {
+    if (this.data.isRecording) return;
+    const voiceId = event.currentTarget.dataset.id as string;
+    if (!voiceId || voiceId === this.currentVoiceId) return;
+    if (this.pendingPath && this.pendingPath !== this.savedPath) {
+      wx.showToast({ title: '先保存这段录音', icon: 'none' });
+      return;
+    }
+    this.currentVoiceId = voiceId;
+    this.setData({
+      voiceId,
+      voiceLabel: getVoiceLabel(voiceId),
+    });
+    this.loadWord(this.data.index);
   },
 
   startTimer() {
@@ -196,6 +296,10 @@ Page({
           if (res.confirm) this.openSettings();
         },
       });
+      return;
+    }
+    if (!this.data.permissionGranted) {
+      this.requestPermission();
       return;
     }
     if (this.recordingActive || this.data.isRecording) return;
@@ -298,6 +402,23 @@ Page({
       this.willCancelFlag = false;
       if (this.recorder) this.recorder.stop();
       wx.showToast({ title: '已取消', icon: 'none' });
+    }
+  },
+
+  stopRecording() {
+    if (!this.recordingActive && !this.data.isRecording) return;
+    this.holding = false;
+    this.recordingActive = false;
+    this.cancelRecording = false;
+    this.willCancelFlag = false;
+    this.clearTimer();
+    this.setData({ isRecording: false, pressing: false, willCancel: false });
+    if (this.recorder) {
+      try {
+        this.recorder.stop();
+      } catch (err) {
+        wx.showToast({ title: '停止录音失败', icon: 'none' });
+      }
     }
   },
 
@@ -405,17 +526,18 @@ Page({
       word.id,
       this.data.localTerm,
       this.data.audioPath,
-      this.data.seconds
+      this.data.seconds,
+      this.currentVoiceId
     );
     this.savedPath = this.data.audioPath;
     this.pendingPath = '';
-    this.setData({ recordedCount: getFamilyOverview().recordedCount });
+    this.setData({ recordedCount: getFamilyWords(this.libraryId || undefined).filter((word) => Boolean(getRecording(word.id))).length });
     wx.showToast({ title: '保存好了', icon: 'none' });
     this.goNext();
   },
 
   goNext() {
-    if (this.data.index + 1 >= WORDS.length) {
+    if (this.data.index + 1 >= this.words.length) {
       wx.showModal({
         title: '这一轮过完了',
         content: '可以回家庭主页看看进度，也可以再回来补录。',

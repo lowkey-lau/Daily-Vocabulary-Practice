@@ -41,7 +41,6 @@
     <view class="sample-row" wx:for="{{detail.samples}}" wx:key="term">
       <view class="flex-1">
         <text class="sample-term">{{item.term}}</text>
-        <text class="sample-reading">{{item.reading}}</text>
       </view>
       <text class="sample-meaning">{{item.meaning}}</text>
     </view>

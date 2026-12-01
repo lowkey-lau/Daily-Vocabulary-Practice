@@ -1,0 +1,77 @@
+<view class="page book-select">
+  <view class="select-hero fade-up">
+    <view class="eyebrow">开始之前</view>
+    <view class="title-xl">今天学哪本？</view>
+    <view class="caption select-sub" wx:if="{{first}}">
+      第一次来，先选一本；以后随时能换。
+    </view>
+    <view class="caption select-sub" wx:else>
+      选一本，之后可以在「词书」页切换。
+    </view>
+  </view>
+
+  <view
+    class="select-card card fade-up {{item.isRecommended ? 'is-recommended' : ''}} {{item.available ? '' : 'is-locked'}}"
+    wx:for="{{books}}"
+    wx:key="id"
+    hover-class="card-hover"
+    data-id="{{item.id}}"
+    bindtap="choose"
+  >
+    <view class="select-cover {{item.kind === 'family' ? 'family-cover' : ''}}">
+      {{item.cover}}
+    </view>
+    <view class="flex-1 select-body">
+      <view class="row-between">
+        <text class="title-md">{{item.title}}</text>
+        <text class="pill pill-light" wx:if="{{item.isRecommended}}">今日建议</text>
+        <text class="pill pill-muted" wx:elif="{{item.isSelected}}">当前</text>
+        <text class="pill pill-muted" wx:elif="{{!item.available}}">待录入</text>
+      </view>
+      <view class="caption select-desc">{{item.subtitle}}</view>
+
+      <view class="select-progress" wx:if="{{item.available}}">
+        <view class="progress-track flex-1">
+          <view class="progress-fill" style="width: {{item.percent}}%"></view>
+        </view>
+        <text class="select-progress-text">
+          {{item.learned}} / {{item.totalWords}}
+        </text>
+      </view>
+
+      <view class="select-meta">
+        <text wx:if="{{item.kind === 'family'}}">
+          已录 {{item.totalWords}} / {{item.recordedTotal}}
+        </text>
+        <text wx:else>{{item.totalWords}} 个词 · 三阶段</text>
+        <text class="select-meta-dot">·</text>
+        <text wx:if="{{item.available}}">可以开始</text>
+        <text wx:else>先让长辈录一条</text>
+      </view>
+
+      <button
+        wx:if="{{item.available}}"
+        class="primary-btn select-btn"
+        data-id="{{item.id}}"
+        catchtap="choose"
+      >
+        {{item.isSelected ? '继续这本' : '选这本'}}
+      </button>
+      <button
+        wx:else
+        class="secondary-btn select-btn"
+        catchtap="recordFirst"
+      >
+        先录 1 条
+      </button>
+    </view>
+  </view>
+
+  <view class="select-note">
+    家庭词书需要长辈先录 1 条；录完会出现在这里。
+  </view>
+
+  <button class="text-btn select-main" bindtap="useMain">
+    先用主书开始
+  </button>
+</view>

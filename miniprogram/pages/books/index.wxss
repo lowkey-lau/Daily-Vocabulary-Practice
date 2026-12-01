@@ -14,6 +14,10 @@
   padding: 22rpx;
 }
 
+.family-book-card {
+  margin-top: 22rpx;
+}
+
 .book-main-cover {
   display: flex;
   flex-direction: column;
@@ -23,6 +27,10 @@
   border-radius: 26rpx;
   background: linear-gradient(145deg, #1b6b62, #0e4f4a);
   color: #fffdf8;
+}
+
+.book-main-cover.family-cover {
+  background: linear-gradient(145deg, #e07a58, #a92e3f);
 }
 
 .cover-char {

@@ -74,7 +74,6 @@
     <view class="wrong-item" wx:for="{{wrongWords}}" wx:key="id">
       <view class="flex-1">
         <text class="wrong-term">{{item.term}}</text>
-        <text class="wrong-reading">{{item.reading}}</text>
       </view>
       <text class="wrong-meaning">{{item.meaning}}</text>
     </view>

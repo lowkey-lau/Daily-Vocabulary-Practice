@@ -44,14 +44,6 @@
   font-weight: 600;
 }
 
-.wrong-reading {
-  display: block;
-  margin-top: 2rpx;
-  font-size: 22rpx;
-  letter-spacing: 1rpx;
-  color: var(--jade);
-}
-
 .wrong-right {
   display: flex;
   flex-direction: column;

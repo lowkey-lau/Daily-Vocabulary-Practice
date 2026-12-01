@@ -1,5 +1,10 @@
+import { setFamilyMode } from '../../services/family-store';
 import { BOOK, UPCOMING_BOOKS } from '../../data/words';
-import { getBookDetail } from '../../services/store';
+import { getBookDetail, selectBook } from '../../services/store';
+import {
+  BookSummary,
+  getBookSummaries,
+} from '../../services/book-service';
 
 Page({
   data: {
@@ -8,6 +13,7 @@ Page({
       subtitle: BOOK.subtitle,
       description: BOOK.description,
     },
+    family: null as BookSummary | null,
     upcoming: UPCOMING_BOOKS,
     learned: 0,
     totalWords: 0,
@@ -23,21 +29,53 @@ Page({
 
   refresh() {
     const detail = getBookDetail();
+    const family =
+      getBookSummaries().find((item) => item.id === 'family') || null;
     this.setData({
       learned: detail.learned,
       totalWords: detail.totalWords,
       percent: detail.percent,
       mastered: detail.mastered,
       hasProgress: detail.learned > 0,
+      family,
     });
   },
 
   openBook() {
+    selectBook('main');
     wx.navigateTo({ url: '/pages/book-detail/index' });
   },
 
   start() {
+    selectBook('main');
     wx.navigateTo({ url: '/pages/practice/index?mode=plan' });
+  },
+
+  openFamily() {
+    if (!this.data.family || !this.data.family.available) {
+      this.recordFirst();
+      return;
+    }
+    selectBook('family');
+    wx.navigateTo({ url: '/pages/family/index' });
+  },
+
+  startFamily() {
+    if (!this.data.family || !this.data.family.available) {
+      this.recordFirst();
+      return;
+    }
+    selectBook('family');
+    wx.navigateTo({ url: '/pages/family-practice/index' });
+  },
+
+  recordFirst() {
+    wx.navigateTo({ url: '/pages/family-record/index' });
+  },
+
+  manageLibraries() {
+    setFamilyMode('record');
+    wx.navigateTo({ url: '/pages/family-library/index' });
   },
 
   showComing() {

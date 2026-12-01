@@ -1,79 +1,120 @@
-<view class="page family-words">
-  <view class="words-top row-between">
-    <view class="back-btn" bindtap="goFamily">‹</view>
-    <text class="record-title">家庭词库</text>
-    <text class="record-count">{{count}} / {{totalWords}}</text>
-  </view>
-
+<view class="page family-words" bindtap="closeLibraryMenu">
   <view class="words-hero">
-    <view class="title-xl">家里的说法，</view>
-    <view class="title-xl">都在这里。</view>
-    <view class="caption words-sub">
-      点喇叭听长辈的录音，点重录可以补录或改词。
+    <view class="row-between words-hero-head">
+      <view class="title-xl words-title">{{libraryTitle}}</view>
+      <text class="words-count">{{count}} / {{totalWords}}</text>
     </view>
+    <view class="caption words-sub">{{isRecorder ? '添几个家里的词，按自家口音慢慢录。' : '点喇叭，听听长辈按家里的说法怎么读。'}}</view>
   </view>
-
-  <view class="words-progress">
-    <view class="progress-track">
-      <view class="progress-fill" style="width: {{percent}}%"></view>
-    </view>
-    <text class="words-progress-text">
-      已录 {{count}} 个 · 共 {{totalWords}} 个词
-    </text>
-  </view>
-
-  <view class="card words-list" wx:if="{{hasRecordings}}">
-    <view class="word-row" wx:for="{{words}}" wx:key="id">
-      <view class="flex-1">
-        <text class="word-local">{{item.localTerm}}</text>
-        <text class="word-standard" wx:if="{{item.localTerm !== item.term}}">
-          {{item.term}}
-        </text>
-        <text class="word-meaning">{{item.meaning}}</text>
+  <view class="catalog-toolbar">
+    <view class="catalog-filter">
+      <view class="catalog-picker" catchtap="toggleLibraryMenu">
+        <text class="catalog-picker-text">{{libraryFilters[libraryIndex].title}}</text>
+        <text class="catalog-arrow {{showLibraryMenu ? 'is-open' : ''}}">⌄</text>
       </view>
-      <view class="word-actions">
-        <text class="word-duration">{{item.duration}}s</text>
+      <view class="catalog-menu" wx:if="{{showLibraryMenu}}">
         <view
-          class="play-btn {{playingId === item.id ? 'playing' : ''}}"
-          data-id="{{item.id}}"
-          bindtap="play"
+          class="catalog-option {{index === libraryIndex ? 'is-active' : ''}}"
+          wx:for="{{libraryFilters}}"
+          wx:key="id"
+          data-index="{{index}}"
+          catchtap="chooseLibrary"
         >
-          <image
-            class="play-icon"
-            src="/assets/icons/speaker.png"
-            mode="aspectFit"
-          />
+          {{item.title}}
         </view>
-        <text class="rerecord-btn" data-id="{{item.id}}" bindtap="rerecord">
-          重录
-        </text>
-        <text class="delete-btn" data-id="{{item.id}}" bindtap="remove">
-          删除
-        </text>
+      </view>
+    </view>
+    <button class="secondary-btn catalog-action" wx:if="{{isRecorder}}" bindtap="addWord">＋ 添加词条</button>
+    <button class="text-btn" bindtap="openManager">{{isRecorder ? '管理词库' : '查看词库'}}</button>
+  </view>
+  <input class="catalog-search" value="{{keyword}}" bindinput="onSearch" maxlength="120" placeholder="找词语、本地说法或意思" />
+  <view class="words-progress">
+    <view class="progress-track"><view class="progress-fill" style="width: {{percent}}%"></view></view>
+    <text class="words-progress-text">已录 {{count}} 个 · 词库共 {{totalWords}} 个词</text>
+  </view>
+  <view class="card words-list" wx:if="{{words.length}}">
+    <view class="word-row" wx:for="{{words}}" wx:key="id">
+      <view class="word-row-main">
+        <view class="flex-1">
+          <view class="word-tags">
+            <text class="word-library" wx:if="{{!libraryId}}">{{item.libraryTitle}}</text>
+            <text class="word-custom" wx:if="{{item.custom}}">家庭录入</text>
+            <text class="word-voices" wx:if="{{item.voiceCount > 1}}">{{item.voiceCount}} 个音色</text>
+            <text class="word-status" wx:if="{{!item.recorded}}">待录音</text>
+          </view>
+          <text class="word-local">{{item.localTerm}}</text>
+          <text class="word-standard" wx:if="{{item.localTerm !== item.term}}">{{item.term}}</text>
+          <text class="word-meaning">{{item.meaning}}</text>
+        </view>
+        <view wx:if="{{item.recorded}}" class="play-btn {{playingId === item.id ? 'playing' : ''}}" data-id="{{item.id}}" bindtap="play">
+          <image class="play-icon" src="/assets/icons/speaker.png" mode="aspectFit" />
+        </view>
+      </view>
+      <view wx:if="{{isRecorder}}" class="word-footer">
+        <text class="rerecord-btn" data-id="{{item.id}}" bindtap="rerecord">{{item.recorded ? '重录' : '去录音'}}</text>
+        <text wx:if="{{item.recorded}}" class="delete-btn" data-id="{{item.id}}" bindtap="removeAudio">删除录音</text>
+        <text class="delete-btn" data-id="{{item.id}}" bindtap="remove">删除词条</text>
       </view>
     </view>
   </view>
-
   <view class="empty" wx:else>
-    <view class="empty-icon">
-      <image
-        class="empty-icon-img"
-        src="/assets/icons/mic.png"
-        mode="aspectFit"
-      />
-    </view>
-    <view class="title-md">还没有录音</view>
-    <view class="caption">让长辈先录几个词，这里就会长出来。</view>
-    <button class="primary-btn empty-btn" bindtap="goRecord">
-      <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" />
-      <text>去录音</text>
-    </button>
+    <view class="title-md">{{keyword ? '没有找到这个词' : isRecorder ? '词库还是空的' : '这里还没有录音'}}</view>
+    <view class="caption">{{keyword ? '换个词试试，或清空搜索。' : isRecorder ? '先添加几个家里的词，再让长辈录音。' : '录入者录好后，就能在这里听了。'}}</view>
   </view>
-
-  <button class="primary-btn add-btn" wx:if="{{hasRecordings}}" bindtap="goRecord">
-    <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" />
-    <text>继续录音</text>
+  <button class="primary-btn add-btn" wx:if="{{isRecorder && totalWords}}" bindtap="goRecord">
+    <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" /><text>继续录音</text>
   </button>
+  <view class="words-note">词条和录音只保存在这台手机</view>
+</view>
+<view class="word-editor-mask" wx:if="{{showEditor}}" catchtap="closeEditor">
+  <view class="word-editor card" catchtap="closeEditorLibraryMenu">
+    <view class="editor-head">
+      <view class="flex-1">
+        <view class="editor-title">添加家里的词</view>
+        <view class="caption editor-sub">先写词，再按家里的说法录。</view>
+      </view>
+      <view class="editor-close" catchtap="closeEditor">×</view>
+    </view>
 
-  <view class="words-note">本地原型 · 录音只保存在这台手机</view>
+    <text class="editor-label">放进词库</text>
+    <view class="editor-select" catchtap="toggleEditorLibraryMenu">
+      <text class="editor-select-value">{{libraries[editorBookIndex].title}}</text>
+      <text class="editor-select-arrow {{showEditorLibraryMenu ? 'is-open' : ''}}">⌄</text>
+    </view>
+    <view class="editor-select-menu" wx:if="{{showEditorLibraryMenu}}">
+      <view
+        class="editor-select-option {{index === editorBookIndex ? 'is-active' : ''}}"
+        wx:for="{{libraries}}"
+        wx:key="id"
+        data-index="{{index}}"
+        catchtap="chooseEditorLibrary"
+      >
+        {{item.title}}
+      </view>
+    </view>
+
+    <text class="editor-label">词语 *</text>
+    <input
+      class="editor-input"
+      value="{{editorTerm}}"
+      bindinput="inputTerm"
+      maxlength="24"
+      placeholder="例如：阿嬷"
+    />
+
+    <text class="editor-label">普通话意思 *</text>
+    <input
+      class="editor-input"
+      value="{{editorMeaning}}"
+      bindinput="inputMeaning"
+      maxlength="120"
+      placeholder="例如：祖母，爸爸的母亲"
+    />
+
+    <view class="caption editor-hint">先写词语和意思，保存后就能按家里的说法录音。</view>
+    <view class="editor-actions">
+      <button class="secondary-btn editor-btn" bindtap="closeEditor">取消</button>
+      <button class="primary-btn editor-btn" bindtap="saveWord">保存词条</button>
+    </view>
+  </view>
 </view>

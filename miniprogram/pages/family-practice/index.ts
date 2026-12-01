@@ -25,11 +25,13 @@ Page({
     isPlaying: false,
   },
 
+  libraryId: '',
   audioCtx: null as any,
 
-  onLoad() {
-    wx.setNavigationBarTitle({ title: '听音选义' });
-    const questions = getFamilyPracticeQuestions(5);
+  onLoad(options: Record<string, string>) {
+    this.libraryId = options.libraryId || '';
+    wx.setNavigationBarTitle({ title: '听音选词' });
+    const questions = getFamilyPracticeQuestions(5, this.libraryId || undefined);
     if (!questions.length) {
       wx.showToast({ title: '先让长辈录几个词', icon: 'none' });
       setTimeout(() => wx.navigateBack(), 900);
@@ -80,6 +82,34 @@ Page({
     this.playPath(this.data.question.audioPath);
   },
 
+  switchVoice() {
+    const question = this.data.question;
+    if (!question || question.voiceOptions.length < 2) return;
+    if (this.data.answered) return;
+    const nextIndex = (question.voiceIndex + 1) % question.voiceOptions.length;
+    const next = question.voiceOptions[nextIndex];
+    const questionOptions = question.options.map((option) =>
+      option.correct ? { ...option, text: next.localTerm } : option
+    );
+    const options = this.data.options.map((option) => {
+      const source = questionOptions.find((item) => item.id === option.id);
+      return source ? { ...option, text: source.text } : option;
+    });
+    this.stopPlayback();
+    this.setData({
+      question: {
+        ...question,
+        voiceIndex: nextIndex,
+        voiceLabel: next.label,
+        audioPath: next.audioPath,
+        localTerm: next.localTerm,
+        options: questionOptions,
+      },
+      options,
+    });
+    this.playPath(next.audioPath);
+  },
+
   playPath(path: string) {
     this.stopPlayback();
     const ctx = wx.createInnerAudioContext();
@@ -121,7 +151,7 @@ Page({
     if (!selected) return;
 
     const correct = selected.correct;
-    submitAnswer(question.wordId, correct, false);
+    submitAnswer(question.wordId, correct, false, 'family');
 
     const options = this.data.options.map((option) => ({
       ...option,
@@ -156,7 +186,7 @@ Page({
   },
 
   restart() {
-    const questions = getFamilyPracticeQuestions(5);
+    const questions = getFamilyPracticeQuestions(5, this.libraryId || undefined);
     if (!questions.length) {
       wx.showToast({ title: '先让长辈录几个词', icon: 'none' });
       return;

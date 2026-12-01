@@ -1,8 +1,17 @@
-import { ensureDay } from './services/store';
+import { ensureDay, syncCloud } from './services/store';
+import { flushCloudPush, initCloud } from './services/cloud-service';
 
 App({
   onLaunch() {
-    // Demo 阶段只使用本地存储，确保当天建议在启动时就绪。
+    initCloud();
+    // 本地先就绪；云端同步在后台进行，失败不影响 Demo。
     ensureDay();
+    syncCloud().catch((err) => {
+      console.warn('[cloud] sync failed', err);
+    });
+  },
+
+  onHide() {
+    flushCloudPush();
   },
 });

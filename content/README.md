@@ -23,7 +23,7 @@ content/core.json（人工审阅用）
 | --- | --- |
 | `selected-words.json` | 人工维护：选词、词性、释义、例句、标签 |
 | `source/hsk-2.0-level1-2.json` | 从 HSK 源表拉取的 297 词快照（词目 / 等级 / 词频 / 词性） |
-| `core.json` | 构建产物：合并后的 40 词，含阶段、HSK 等级/词频或补充词标记，便于审阅 |
+| `core.json` | 构建产物：合并后的 117 词，含阶段、HSK 等级/词频或补充词标记，便于审阅 |
 | `LICENSE-HSK.txt` | HSK 源表 MIT 许可 |
 | `LICENSE-PINYIN-PRO.txt` | pinyin-pro MIT 许可 |
 
@@ -45,11 +45,13 @@ npm run build:words   # 合并选词 + 拼音，生成 miniprogram/data/words.ts
 4. 运行 `npm run build:words`
 5. 检查 `content/core.json` 和 `miniprogram/data/words.ts`
 
+已有词的 `id` 必须保留，录音和学习记录都引用它。新增词可不填 `id`，构建脚本会按词语内容生成稳定 ID；不要给已有词重新编号。
+
 ## 拼音
 
 - 拼音由 `pinyin-pro`（MIT）生成，不直接使用 HSK 源表的拼音
 - 轻声 / 多音字在 `scripts/build-words.mjs` 的 `PINYIN_OVERRIDES` 里人工覆盖
-- 当前覆盖：学生 `xué sheng`
+- 覆盖家人称呼、日常短语的轻声和多音字（如「妻子」「买东西」「盛饭」「夹菜」）；以脚本中的覆盖表为准。
 
 ## 注意
 

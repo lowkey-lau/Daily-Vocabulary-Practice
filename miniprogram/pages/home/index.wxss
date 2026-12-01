@@ -149,6 +149,10 @@
   flex-shrink: 0;
 }
 
+.book-cover.family-book-cover {
+  background: linear-gradient(145deg, #e07a58, #a92e3f);
+}
+
 .book-progress-row {
   display: flex;
   align-items: center;

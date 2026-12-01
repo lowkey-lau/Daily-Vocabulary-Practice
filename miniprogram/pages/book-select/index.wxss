@@ -1,0 +1,99 @@
+.book-select {
+  padding-top: 24rpx;
+}
+
+.select-hero {
+  margin-bottom: 28rpx;
+}
+
+.select-sub {
+  margin-top: 12rpx;
+}
+
+.select-card {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx;
+  border: 2rpx solid transparent;
+}
+
+.select-card + .select-card {
+  margin-top: 18rpx;
+}
+
+.select-card.is-recommended {
+  border-color: rgba(224, 174, 69, 0.55);
+}
+
+.select-card.is-locked {
+  opacity: 0.68;
+}
+
+.select-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112rpx;
+  height: 112rpx;
+  margin-right: 22rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(145deg, #1b6b62, #0e4f4a);
+  color: #fffdf8;
+  font-size: 54rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.select-cover.family-cover {
+  background: linear-gradient(145deg, #e07a58, #a92e3f);
+}
+
+.select-body {
+  min-width: 0;
+}
+
+.select-desc {
+  margin-top: 6rpx;
+}
+
+.select-progress {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+}
+
+.select-progress-text {
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.select-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: var(--muted);
+}
+
+.select-meta-dot {
+  margin: 0 8rpx;
+}
+
+.select-btn {
+  margin-top: 20rpx;
+}
+
+.select-note {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #a39a8c;
+}
+
+.select-main {
+  display: block;
+  margin: 16rpx auto 0;
+  text-align: center;
+}

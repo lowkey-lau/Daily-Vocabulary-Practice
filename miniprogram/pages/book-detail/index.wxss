@@ -84,14 +84,6 @@
   font-weight: 600;
 }
 
-.sample-reading {
-  display: block;
-  margin-top: 2rpx;
-  font-size: 22rpx;
-  letter-spacing: 1rpx;
-  color: var(--jade);
-}
-
 .sample-meaning {
   margin-left: 20rpx;
   font-size: 26rpx;

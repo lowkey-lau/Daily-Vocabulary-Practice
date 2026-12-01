@@ -55,7 +55,7 @@ Page({
     }
 
     wx.setNavigationBarTitle({
-      title: mode === 'wrong' ? '错词复习' : '今日练习',
+      title: mode === 'wrong' ? '错词复习' : '看词选义',
     });
 
     this.setData({
@@ -128,7 +128,12 @@ Page({
           : 'dim',
     }));
 
-    submitAnswer(question.wordId, correct, this.data.mode === 'plan');
+    submitAnswer(
+      question.wordId,
+      correct,
+      this.data.mode === 'plan',
+      this.data.mode === 'plan' ? 'main' : undefined
+    );
 
     const settings = getSettings();
     if (settings.sound && wx.vibrateShort) {

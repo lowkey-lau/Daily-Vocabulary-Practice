@@ -54,6 +54,22 @@
   color: var(--muted);
 }
 
+.voice-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  background: var(--jade-soft);
+  color: var(--jade);
+  font-size: 22rpx;
+}
+
+.voice-switch-label {
+  margin-left: 8rpx;
+  font-weight: 600;
+}
+
 .listen-question {
   display: block;
   margin-top: 10rpx;

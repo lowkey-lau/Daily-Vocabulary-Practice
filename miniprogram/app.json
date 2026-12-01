@@ -2,6 +2,7 @@
   "pages": [
     "pages/home/index",
     "pages/books/index",
+    "pages/book-select/index",
     "pages/settings/index",
     "pages/practice/index",
     "pages/result/index",
@@ -11,7 +12,8 @@
     "pages/family/index",
     "pages/family-record/index",
     "pages/family-words/index",
-    "pages/family-practice/index"
+    "pages/family-practice/index",
+    "pages/family-library/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#0E4F4A",

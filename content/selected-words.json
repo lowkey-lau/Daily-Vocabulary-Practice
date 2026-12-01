@@ -8,7 +8,11 @@
       "meaning": "父亲",
       "example": "爸爸去上班了。",
       "exampleMeaning": "描述父亲。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-001"
     },
     {
       "term": "妈妈",
@@ -17,7 +21,11 @@
       "meaning": "母亲",
       "example": "妈妈在做饭。",
       "exampleMeaning": "描述母亲。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-002"
     },
     {
       "term": "爷爷",
@@ -26,7 +34,11 @@
       "meaning": "父亲的父亲",
       "example": "爷爷喜欢喝茶。",
       "exampleMeaning": "描述爷爷。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-003"
     },
     {
       "term": "奶奶",
@@ -35,7 +47,11 @@
       "meaning": "父亲的母亲",
       "example": "奶奶在院子里晒太阳。",
       "exampleMeaning": "描述奶奶。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-004"
     },
     {
       "term": "外公",
@@ -44,7 +60,11 @@
       "meaning": "母亲的父亲",
       "example": "外公住在乡下。",
       "exampleMeaning": "描述外公。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-005"
     },
     {
       "term": "外婆",
@@ -53,7 +73,11 @@
       "meaning": "母亲的母亲",
       "example": "外婆做的饭很好吃。",
       "exampleMeaning": "描述外婆。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-006"
     },
     {
       "term": "哥哥",
@@ -62,7 +86,11 @@
       "meaning": "同辈中比自己年长的男性",
       "example": "哥哥比我高。",
       "exampleMeaning": "描述哥哥。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-007"
     },
     {
       "term": "姐姐",
@@ -71,7 +99,11 @@
       "meaning": "同辈中比自己年长的女性",
       "example": "姐姐在看书。",
       "exampleMeaning": "描述姐姐。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-008"
     },
     {
       "term": "弟弟",
@@ -80,7 +112,11 @@
       "meaning": "同辈中比自己年幼的男性",
       "example": "弟弟在玩球。",
       "exampleMeaning": "描述弟弟。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-009"
     },
     {
       "term": "妹妹",
@@ -89,7 +125,11 @@
       "meaning": "同辈中比自己年幼的女性",
       "example": "妹妹喜欢画画。",
       "exampleMeaning": "描述妹妹。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-010"
     },
     {
       "term": "儿子",
@@ -98,7 +138,11 @@
       "meaning": "父母所生的男性孩子",
       "example": "他们的儿子上小学了。",
       "exampleMeaning": "描述儿子。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-011"
     },
     {
       "term": "女儿",
@@ -107,7 +151,11 @@
       "meaning": "父母所生的女性孩子",
       "example": "女儿给妈妈打电话。",
       "exampleMeaning": "描述女儿。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-012"
     },
     {
       "term": "家人",
@@ -116,7 +164,427 @@
       "meaning": "和自己有家庭关系的人",
       "example": "过年要和家人一起过。",
       "exampleMeaning": "指家庭成员。",
-      "tags": ["家庭", "称呼"]
+      "tags": [
+        "家庭",
+        "称呼"
+      ],
+      "id": "field-013"
+    },
+    {
+      "id": "field-041",
+      "term": "伯伯",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲的哥哥",
+      "example": "伯伯带我们去看花。",
+      "exampleMeaning": "介绍家人：父亲的哥哥。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-042",
+      "term": "伯母",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲哥哥的妻子",
+      "example": "伯母请大家吃饭。",
+      "exampleMeaning": "介绍家人：父亲哥哥的妻子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-043",
+      "term": "叔叔",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲的弟弟",
+      "example": "叔叔来家里做客。",
+      "exampleMeaning": "介绍家人：父亲的弟弟。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-044",
+      "term": "婶婶",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲弟弟的妻子",
+      "example": "婶婶正在择菜。",
+      "exampleMeaning": "介绍家人：父亲弟弟的妻子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-045",
+      "term": "姑姑",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲的姐妹",
+      "example": "姑姑给我讲故事。",
+      "exampleMeaning": "介绍家人：父亲的姐妹。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-046",
+      "term": "姑父",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲姐妹的丈夫",
+      "example": "姑父在门口等我们。",
+      "exampleMeaning": "介绍家人：父亲姐妹的丈夫。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-047",
+      "term": "舅舅",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "母亲的兄弟",
+      "example": "舅舅带来一篮水果。",
+      "exampleMeaning": "介绍家人：母亲的兄弟。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-048",
+      "term": "舅妈",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "母亲兄弟的妻子",
+      "example": "舅妈教我包饺子。",
+      "exampleMeaning": "介绍家人：母亲兄弟的妻子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-049",
+      "term": "姨妈",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "母亲的姐妹",
+      "example": "姨妈住在附近。",
+      "exampleMeaning": "介绍家人：母亲的姐妹。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-050",
+      "term": "姨父",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "母亲姐妹的丈夫",
+      "example": "姨父帮忙搬桌子。",
+      "exampleMeaning": "介绍家人：母亲姐妹的丈夫。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-051",
+      "term": "堂哥",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲兄弟家比自己年长的儿子",
+      "example": "堂哥陪我去买书。",
+      "exampleMeaning": "介绍家人：父亲兄弟家比自己年长的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-052",
+      "term": "堂姐",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲兄弟家比自己年长的女儿",
+      "example": "堂姐教我唱家乡歌。",
+      "exampleMeaning": "介绍家人：父亲兄弟家比自己年长的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-053",
+      "term": "堂弟",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲兄弟家比自己年幼的儿子",
+      "example": "堂弟今天来我家玩。",
+      "exampleMeaning": "介绍家人：父亲兄弟家比自己年幼的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-054",
+      "term": "堂妹",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "父亲兄弟家比自己年幼的女儿",
+      "example": "堂妹喜欢画画。",
+      "exampleMeaning": "介绍家人：父亲兄弟家比自己年幼的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-055",
+      "term": "表哥",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "姑、舅或姨家比自己年长的儿子",
+      "example": "表哥带我认路。",
+      "exampleMeaning": "介绍家人：姑、舅或姨家比自己年长的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-056",
+      "term": "表姐",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "姑、舅或姨家比自己年长的女儿",
+      "example": "表姐帮我整理书包。",
+      "exampleMeaning": "介绍家人：姑、舅或姨家比自己年长的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-057",
+      "term": "表弟",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "姑、舅或姨家比自己年幼的儿子",
+      "example": "表弟在院子里踢球。",
+      "exampleMeaning": "介绍家人：姑、舅或姨家比自己年幼的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-058",
+      "term": "表妹",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "姑、舅或姨家比自己年幼的女儿",
+      "example": "表妹想听外婆讲故事。",
+      "exampleMeaning": "介绍家人：姑、舅或姨家比自己年幼的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-059",
+      "term": "丈夫",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "结婚后女方对配偶的称谓",
+      "example": "她和丈夫一起做晚饭。",
+      "exampleMeaning": "介绍家人：结婚后女方对配偶的称谓。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-060",
+      "term": "妻子",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "结婚后男方对配偶的称谓",
+      "example": "他陪妻子去散步。",
+      "exampleMeaning": "介绍家人：结婚后男方对配偶的称谓。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-061",
+      "term": "岳父",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "妻子的父亲",
+      "example": "周末我们去看岳父。",
+      "exampleMeaning": "介绍家人：妻子的父亲。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-062",
+      "term": "岳母",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "妻子的母亲",
+      "example": "岳母做了一锅汤。",
+      "exampleMeaning": "介绍家人：妻子的母亲。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-063",
+      "term": "公公",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "丈夫的父亲",
+      "example": "她请公公一起吃饭。",
+      "exampleMeaning": "介绍家人：丈夫的父亲。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-064",
+      "term": "婆婆",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "丈夫的母亲",
+      "example": "她和婆婆一起买菜。",
+      "exampleMeaning": "介绍家人：丈夫的母亲。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-065",
+      "term": "孙子",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "儿子的儿子",
+      "example": "爷爷牵着孙子的手。",
+      "exampleMeaning": "介绍家人：儿子的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-066",
+      "term": "孙女",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "儿子的女儿",
+      "example": "奶奶教孙女认花。",
+      "exampleMeaning": "介绍家人：儿子的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-067",
+      "term": "外孙",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "女儿的儿子",
+      "example": "外公陪外孙下棋。",
+      "exampleMeaning": "介绍家人：女儿的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-068",
+      "term": "外孙女",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "女儿的女儿",
+      "example": "外婆给外孙女梳头。",
+      "exampleMeaning": "介绍家人：女儿的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-069",
+      "term": "侄子",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "兄弟的儿子",
+      "example": "侄子背着新书包。",
+      "exampleMeaning": "介绍家人：兄弟的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-070",
+      "term": "侄女",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "兄弟的女儿",
+      "example": "侄女送来一张画。",
+      "exampleMeaning": "介绍家人：兄弟的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-071",
+      "term": "外甥",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "姐妹的儿子",
+      "example": "舅舅带外甥去公园。",
+      "exampleMeaning": "介绍家人：姐妹的儿子。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
+    },
+    {
+      "id": "field-072",
+      "term": "外甥女",
+      "stage": "family",
+      "pos": "名词",
+      "meaning": "姐妹的女儿",
+      "example": "姨妈陪外甥女看书。",
+      "exampleMeaning": "介绍家人：姐妹的女儿。",
+      "tags": [
+        "家庭",
+        "称呼"
+      ]
     },
     {
       "term": "吃饭",
@@ -125,7 +593,11 @@
       "meaning": "把食物吃下去",
       "example": "我们一起去吃饭。",
       "exampleMeaning": "到了饭点，约人一起用餐。",
-      "tags": ["日常", "饮食"]
+      "tags": [
+        "日常",
+        "饮食"
+      ],
+      "id": "field-014"
     },
     {
       "term": "喝水",
@@ -134,7 +606,11 @@
       "meaning": "把水喝下去",
       "example": "运动完记得喝水。",
       "exampleMeaning": "提醒补充水分。",
-      "tags": ["日常", "饮食"]
+      "tags": [
+        "日常",
+        "饮食"
+      ],
+      "id": "field-015"
     },
     {
       "term": "睡觉",
@@ -143,7 +619,10 @@
       "meaning": "闭上眼睛休息",
       "example": "早点睡觉，明天有精神。",
       "exampleMeaning": "提醒按时休息。",
-      "tags": ["日常"]
+      "tags": [
+        "日常"
+      ],
+      "id": "field-016"
     },
     {
       "term": "起床",
@@ -152,7 +631,10 @@
       "meaning": "从床上起来",
       "example": "我每天七点起床。",
       "exampleMeaning": "描述早晨起身。",
-      "tags": ["日常"]
+      "tags": [
+        "日常"
+      ],
+      "id": "field-017"
     },
     {
       "term": "上班",
@@ -161,7 +643,10 @@
       "meaning": "去工作的地方工作",
       "example": "爸爸早上八点上班。",
       "exampleMeaning": "描述去工作。",
-      "tags": ["工作"]
+      "tags": [
+        "工作"
+      ],
+      "id": "field-018"
     },
     {
       "term": "下班",
@@ -170,7 +655,10 @@
       "meaning": "结束工作离开",
       "example": "下班后一起去吃饭。",
       "exampleMeaning": "描述工作结束。",
-      "tags": ["工作"]
+      "tags": [
+        "工作"
+      ],
+      "id": "field-019"
     },
     {
       "term": "回家",
@@ -179,7 +667,11 @@
       "meaning": "回到自己的家",
       "example": "天黑了，早点回家。",
       "exampleMeaning": "提醒回住处。",
-      "tags": ["日常", "出行"]
+      "tags": [
+        "日常",
+        "出行"
+      ],
+      "id": "field-020"
     },
     {
       "term": "买菜",
@@ -188,7 +680,11 @@
       "meaning": "购买蔬菜等食材",
       "example": "妈妈早上去买菜。",
       "exampleMeaning": "描述购买食材。",
-      "tags": ["日常", "饮食"]
+      "tags": [
+        "日常",
+        "饮食"
+      ],
+      "id": "field-021"
     },
     {
       "term": "做饭",
@@ -197,7 +693,11 @@
       "meaning": "把食材做成饭菜",
       "example": "今天我来做饭。",
       "exampleMeaning": "描述下厨。",
-      "tags": ["饮食", "家务"]
+      "tags": [
+        "饮食",
+        "家务"
+      ],
+      "id": "field-022"
     },
     {
       "term": "洗碗",
@@ -206,7 +706,10 @@
       "meaning": "把碗洗干净",
       "example": "吃完饭要洗碗。",
       "exampleMeaning": "描述饭后家务。",
-      "tags": ["家务"]
+      "tags": [
+        "家务"
+      ],
+      "id": "field-023"
     },
     {
       "term": "扫地",
@@ -215,7 +718,10 @@
       "meaning": "用扫帚清理地面",
       "example": "周末一起扫地。",
       "exampleMeaning": "描述打扫。",
-      "tags": ["家务"]
+      "tags": [
+        "家务"
+      ],
+      "id": "field-024"
     },
     {
       "term": "看电视",
@@ -224,7 +730,10 @@
       "meaning": "观看电视节目",
       "example": "爷爷喜欢看电视。",
       "exampleMeaning": "描述观看节目。",
-      "tags": ["日常"]
+      "tags": [
+        "日常"
+      ],
+      "id": "field-025"
     },
     {
       "term": "打电话",
@@ -233,7 +742,10 @@
       "meaning": "用手机和别人通话",
       "example": "晚上给奶奶打电话。",
       "exampleMeaning": "描述通话。",
-      "tags": ["日常"]
+      "tags": [
+        "日常"
+      ],
+      "id": "field-026"
     },
     {
       "term": "下雨",
@@ -242,7 +754,10 @@
       "meaning": "天空落下雨水",
       "example": "下雨了，记得带伞。",
       "exampleMeaning": "提醒带伞。",
-      "tags": ["天气"]
+      "tags": [
+        "天气"
+      ],
+      "id": "field-027"
     },
     {
       "term": "天气",
@@ -251,7 +766,595 @@
       "meaning": "一个地方冷热晴雨的状况",
       "example": "今天天气很好。",
       "exampleMeaning": "描述气候状况。",
-      "tags": ["天气"]
+      "tags": [
+        "天气"
+      ],
+      "id": "field-028"
+    },
+    {
+      "id": "field-073",
+      "term": "早上好",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "早晨见面时的问候",
+      "example": "起床后，我对家人说早上好。",
+      "exampleMeaning": "日常表达：早晨见面时的问候。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-074",
+      "term": "晚安",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "晚上休息前的问候",
+      "example": "睡觉前，跟奶奶说晚安。",
+      "exampleMeaning": "日常表达：晚上休息前的问候。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-075",
+      "term": "谢谢",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "表达感谢的话",
+      "example": "收到帮助时说谢谢。",
+      "exampleMeaning": "日常表达：表达感谢的话。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-076",
+      "term": "对不起",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "表达歉意的话",
+      "example": "碰到了别人，要说对不起。",
+      "exampleMeaning": "日常表达：表达歉意的话。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-077",
+      "term": "没关系",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "表示不介意或安慰对方",
+      "example": "别着急，这点小事没关系。",
+      "exampleMeaning": "日常表达：表示不介意或安慰对方。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-078",
+      "term": "请进",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "礼貌地邀请对方进来",
+      "example": "有人敲门，我说请进。",
+      "exampleMeaning": "日常表达：礼貌地邀请对方进来。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-079",
+      "term": "再见",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "分别时的告别用语",
+      "example": "出门前，我向家人说再见。",
+      "exampleMeaning": "日常表达：分别时的告别用语。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-080",
+      "term": "小心点",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "提醒对方注意安全",
+      "example": "路滑，走路小心点。",
+      "exampleMeaning": "日常表达：提醒对方注意安全。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-081",
+      "term": "慢慢来",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "提醒对方放慢速度、不着急",
+      "example": "饭还烫，慢慢来。",
+      "exampleMeaning": "日常表达：提醒对方放慢速度、不着急。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-082",
+      "term": "等一下",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "请对方稍等片刻",
+      "example": "等一下，我去拿钥匙。",
+      "exampleMeaning": "日常表达：请对方稍等片刻。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-083",
+      "term": "刷牙",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "用牙刷清洁牙齿",
+      "example": "每天早晚都要刷牙。",
+      "exampleMeaning": "日常表达：用牙刷清洁牙齿。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-084",
+      "term": "洗脸",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "用水清洁脸部",
+      "example": "起床后先去洗脸。",
+      "exampleMeaning": "日常表达：用水清洁脸部。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-085",
+      "term": "洗手",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "用水清洁双手",
+      "example": "吃饭以前要洗手。",
+      "exampleMeaning": "日常表达：用水清洁双手。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-086",
+      "term": "洗澡",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "用水清洁身体",
+      "example": "出了一身汗，回家洗澡。",
+      "exampleMeaning": "日常表达：用水清洁身体。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-087",
+      "term": "穿衣服",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把衣服穿到身上",
+      "example": "天凉了，快穿衣服。",
+      "exampleMeaning": "日常表达：把衣服穿到身上。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-088",
+      "term": "换鞋",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把脚上的鞋换成另一双",
+      "example": "进屋以后先换鞋。",
+      "exampleMeaning": "日常表达：把脚上的鞋换成另一双。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-089",
+      "term": "出门",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "离开家到外面去",
+      "example": "出门记得带钥匙。",
+      "exampleMeaning": "日常表达：离开家到外面去。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-090",
+      "term": "散步",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "慢慢地走走、活动身体",
+      "example": "晚饭后我们一起散步。",
+      "exampleMeaning": "日常表达：慢慢地走走、活动身体。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-091",
+      "term": "买东西",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "付钱购买需要的物品",
+      "example": "妈妈去商店买东西。",
+      "exampleMeaning": "日常表达：付钱购买需要的物品。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-092",
+      "term": "付钱",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把应付的款项交给对方",
+      "example": "买好东西以后去付钱。",
+      "exampleMeaning": "日常表达：把应付的款项交给对方。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-093",
+      "term": "多少钱",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "询问价格的话",
+      "example": "这一篮青菜多少钱？",
+      "exampleMeaning": "日常表达：询问价格的话。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-094",
+      "term": "找钱",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "付款后把多收的钱退回",
+      "example": "阿姨还没有找钱给我。",
+      "exampleMeaning": "日常表达：付款后把多收的钱退回。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-095",
+      "term": "开门",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把关着的门打开",
+      "example": "听见敲门声，我去开门。",
+      "exampleMeaning": "日常表达：把关着的门打开。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-096",
+      "term": "关门",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把开着的门关上",
+      "example": "出门的时候记得关门。",
+      "exampleMeaning": "日常表达：把开着的门关上。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-097",
+      "term": "开灯",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "让电灯亮起来",
+      "example": "天黑了，请开灯。",
+      "exampleMeaning": "日常表达：让电灯亮起来。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-098",
+      "term": "关灯",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "让电灯熄灭",
+      "example": "睡觉前要关灯。",
+      "exampleMeaning": "日常表达：让电灯熄灭。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-099",
+      "term": "拿碗",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把碗取过来",
+      "example": "帮奶奶拿碗，一会儿开饭。",
+      "exampleMeaning": "日常表达：把碗取过来。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-100",
+      "term": "盛饭",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把饭装进碗里",
+      "example": "我给爷爷盛饭。",
+      "exampleMeaning": "日常表达：把饭装进碗里。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-101",
+      "term": "夹菜",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "用筷子把菜取到碗里",
+      "example": "小朋友正在学着夹菜。",
+      "exampleMeaning": "日常表达：用筷子把菜取到碗里。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-102",
+      "term": "洗衣服",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把脏衣物洗干净",
+      "example": "周末我们一起洗衣服。",
+      "exampleMeaning": "日常表达：把脏衣物洗干净。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-103",
+      "term": "晾衣服",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把洗好的衣物挂起来晾干",
+      "example": "太阳出来了，可以晾衣服。",
+      "exampleMeaning": "日常表达：把洗好的衣物挂起来晾干。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-104",
+      "term": "收衣服",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把晾在外面的衣物收回来",
+      "example": "快下雨了，先去收衣服。",
+      "exampleMeaning": "日常表达：把晾在外面的衣物收回来。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-105",
+      "term": "倒垃圾",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把垃圾送到指定的地方",
+      "example": "出门时顺便倒垃圾。",
+      "exampleMeaning": "日常表达：把垃圾送到指定的地方。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-106",
+      "term": "收拾",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "把散乱的东西整理好",
+      "example": "吃完饭一起收拾桌子。",
+      "exampleMeaning": "日常表达：把散乱的东西整理好。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-107",
+      "term": "休息",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "暂停活动，让身体放松",
+      "example": "忙了半天，坐下来休息。",
+      "exampleMeaning": "日常表达：暂停活动，让身体放松。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-108",
+      "term": "看病",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "找医生检查或治疗身体",
+      "example": "身体不舒服就去看病。",
+      "exampleMeaning": "日常表达：找医生检查或治疗身体。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-109",
+      "term": "坐车",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "乘坐车辆出行",
+      "example": "明天坐车去外婆家。",
+      "exampleMeaning": "日常表达：乘坐车辆出行。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-110",
+      "term": "走路",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "用双脚步行前进",
+      "example": "学校很近，可以走路去。",
+      "exampleMeaning": "日常表达：用双脚步行前进。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-111",
+      "term": "刮风",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "空气流动形成风",
+      "example": "外面刮风了，把窗关好。",
+      "exampleMeaning": "日常表达：空气流动形成风。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-112",
+      "term": "天冷",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "天气寒冷",
+      "example": "今天很冷，天冷要多穿一点。",
+      "exampleMeaning": "日常表达：天气寒冷。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-113",
+      "term": "天热",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "天气炎热",
+      "example": "天热的时候要记得喝水。",
+      "exampleMeaning": "日常表达：天气炎热。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-114",
+      "term": "饿了",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "感到需要吃东西",
+      "example": "我饿了，想吃点饭。",
+      "exampleMeaning": "日常表达：感到需要吃东西。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-115",
+      "term": "饱了",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "吃了足够的食物",
+      "example": "我吃饱了，不用再添饭。",
+      "exampleMeaning": "日常表达：吃了足够的食物。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-116",
+      "term": "口渴",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "感到需要喝水",
+      "example": "走了很久，我有点口渴。",
+      "exampleMeaning": "日常表达：感到需要喝水。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
+    },
+    {
+      "id": "field-117",
+      "term": "不舒服",
+      "stage": "daily",
+      "pos": "短语",
+      "meaning": "身体感觉不适",
+      "example": "奶奶说今天有点不舒服。",
+      "exampleMeaning": "日常表达：身体感觉不适。",
+      "tags": [
+        "日常",
+        "场景"
+      ]
     },
     {
       "term": "米饭",
@@ -260,7 +1363,10 @@
       "meaning": "用米做成的饭",
       "example": "我想吃米饭。",
       "exampleMeaning": "表示主食。",
-      "tags": ["饮食"]
+      "tags": [
+        "饮食"
+      ],
+      "id": "field-029"
     },
     {
       "term": "苹果",
@@ -269,7 +1375,10 @@
       "meaning": "一种常见水果",
       "example": "这个苹果很甜。",
       "exampleMeaning": "描述水果。",
-      "tags": ["饮食"]
+      "tags": [
+        "饮食"
+      ],
+      "id": "field-030"
     },
     {
       "term": "杯子",
@@ -278,7 +1387,10 @@
       "meaning": "用来喝水的容器",
       "example": "请给我一个杯子。",
       "exampleMeaning": "请求容器。",
-      "tags": ["物品"]
+      "tags": [
+        "物品"
+      ],
+      "id": "field-031"
     },
     {
       "term": "手机",
@@ -287,7 +1399,10 @@
       "meaning": "可以随身携带的移动电话",
       "example": "我的手机没电了。",
       "exampleMeaning": "描述手机状态。",
-      "tags": ["物品"]
+      "tags": [
+        "物品"
+      ],
+      "id": "field-032"
     },
     {
       "term": "衣服",
@@ -296,7 +1411,10 @@
       "meaning": "穿在身上的东西",
       "example": "天冷了多穿衣服。",
       "exampleMeaning": "提醒保暖。",
-      "tags": ["物品"]
+      "tags": [
+        "物品"
+      ],
+      "id": "field-033"
     },
     {
       "term": "桌子",
@@ -305,7 +1423,10 @@
       "meaning": "用来放东西或工作的家具",
       "example": "书在桌子上。",
       "exampleMeaning": "描述位置。",
-      "tags": ["物品"]
+      "tags": [
+        "物品"
+      ],
+      "id": "field-034"
     },
     {
       "term": "椅子",
@@ -314,7 +1435,10 @@
       "meaning": "用来坐的家具",
       "example": "请坐这把椅子。",
       "exampleMeaning": "请对方坐下。",
-      "tags": ["物品"]
+      "tags": [
+        "物品"
+      ],
+      "id": "field-035"
     },
     {
       "term": "医院",
@@ -323,7 +1447,10 @@
       "meaning": "看病、治疗的地方",
       "example": "他去医院看医生。",
       "exampleMeaning": "描述就医。",
-      "tags": ["场所"]
+      "tags": [
+        "场所"
+      ],
+      "id": "field-036"
     },
     {
       "term": "学校",
@@ -332,7 +1459,10 @@
       "meaning": "学习的地方",
       "example": "孩子去学校了。",
       "exampleMeaning": "描述上学。",
-      "tags": ["场所"]
+      "tags": [
+        "场所"
+      ],
+      "id": "field-037"
     },
     {
       "term": "老师",
@@ -341,7 +1471,10 @@
       "meaning": "教学生的人",
       "example": "老师讲课很清楚。",
       "exampleMeaning": "描述老师。",
-      "tags": ["人物"]
+      "tags": [
+        "人物"
+      ],
+      "id": "field-038"
     },
     {
       "term": "学生",
@@ -350,7 +1483,10 @@
       "meaning": "在学校学习的人",
       "example": "他是我的学生。",
       "exampleMeaning": "描述身份。",
-      "tags": ["人物"]
+      "tags": [
+        "人物"
+      ],
+      "id": "field-039"
     },
     {
       "term": "医生",
@@ -359,7 +1495,10 @@
       "meaning": "给人看病的人",
       "example": "医生给他检查身体。",
       "exampleMeaning": "描述职业。",
-      "tags": ["人物"]
+      "tags": [
+        "人物"
+      ],
+      "id": "field-040"
     }
   ]
 }

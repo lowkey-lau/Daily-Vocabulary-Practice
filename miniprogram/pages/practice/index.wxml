@@ -1,6 +1,6 @@
 <view class="page practice">
   <view class="practice-top row-between">
-    <text class="eyebrow">{{mode === 'wrong' ? '错词复习' : '今日练习'}}</text>
+    <text class="eyebrow">{{mode === 'wrong' ? '错词复习 · 看词选义' : '看词选义'}}</text>
     <text class="practice-count">{{index + 1}} / {{total}}</text>
   </view>
 
@@ -24,7 +24,6 @@
         />
       </view>
     </view>
-    <text class="reading">{{question.reading}}</text>
     <text class="family-audio-hint" wx:if="{{hasFamilyAudio}}">
       {{isPlaying ? '正在播放长辈发音' : '点喇叭听长辈发音'}}
     </text>

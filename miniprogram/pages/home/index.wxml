@@ -19,7 +19,7 @@
   <view class="hero-card card-dark fade-up">
     <view class="row-between">
       <text class="hero-eyebrow">{{completed ? '今日完成' : '今日建议'}}</text>
-      <text class="hero-badge">{{planNewCount}} 新 · {{planReviewCount}} 复习</text>
+      <text class="hero-badge">{{heroBadgeText}}</text>
     </view>
 
     <view class="hero-number-row">
@@ -33,12 +33,34 @@
       <view class="hero-fill" style="width: {{progressPercent}}%"></view>
     </view>
 
-    <text class="hero-note" wx:if="{{completed}}">今天学完了，明天再来。</text>
-    <text class="hero-note" wx:elif="{{hasPlan}}">还剩 {{remaining}} 个，三分钟就能搞定。</text>
-    <text class="hero-note" wx:else>这本书学完了，去复习错词吧。</text>
+    <text class="hero-note">{{heroNote}}</text>
 
     <button
-      wx:if="{{!completed && hasPlan}}"
+      wx:if="{{!hasSelectedBook}}"
+      class="primary-btn light hero-btn"
+      bindtap="goBookSelect"
+    >
+      <image
+        class="btn-icon"
+        src="/assets/icons/book.png"
+        mode="aspectFit"
+      />
+      <text>先选一本词书</text>
+    </button>
+    <button
+      wx:elif="{{heroMode === 'family'}}"
+      class="primary-btn light hero-btn"
+      bindtap="goFamilyPractice"
+    >
+      <image
+        class="btn-icon"
+        src="/assets/icons/speaker.png"
+        mode="aspectFit"
+      />
+      <text>{{completed ? '再听一遍' : '听音选词'}}</text>
+    </button>
+    <button
+      wx:elif="{{!completed && hasPlan}}"
       class="primary-btn light hero-btn"
       bindtap="startPractice"
     >
@@ -76,7 +98,7 @@
       />
       <text class="title-md">正在学</text>
     </view>
-    <text class="text-btn" bindtap="goBooks">换词书 ›</text>
+    <text class="text-btn" bindtap="goBookSelect">换词书 ›</text>
   </view>
 
   <view
@@ -84,7 +106,9 @@
     hover-class="card-hover"
     bindtap="goBookDetail"
   >
-    <view class="book-cover">词</view>
+    <view class="book-cover {{bookKind === 'family' ? 'family-book-cover' : ''}}">
+      {{bookKind === 'family' ? '家' : '词'}}
+    </view>
     <view class="flex-1">
       <view class="title-md">{{bookTitle}}</view>
       <view class="caption">{{bookSubtitle}}</view>

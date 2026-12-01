@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { pinyin } from 'pinyin-pro';
 
 const SELECTED_PATH = 'content/selected-words.json';
@@ -15,6 +16,12 @@ const STAGE_LABELS = {
 // pinyin-pro 对少数轻声词会给全声调，这里人工校正。
 const PINYIN_OVERRIDES = {
   学生: 'xué sheng',
+  伯伯: 'bó bo', 叔叔: 'shū shu', 婶婶: 'shěn shen', 姑姑: 'gū gu',
+  舅舅: 'jiù jiu', 公公: 'gōng gong', 婆婆: 'pó po', 孙子: 'sūn zi',
+  丈夫: 'zhàng fu', 谢谢: 'xiè xie', 对不起: 'duì bu qǐ',
+  买东西: 'mǎi dōng xi', 多少钱: 'duō shao qián',
+  妻子: 'qī zi', 没关系: 'méi guān xi', 盛饭: 'chéng fàn',
+  夹菜: 'jiā cài', 收拾: 'shōu shi', 不舒服: 'bù shū fu',
 };
 
 const UPCOMING_BOOKS = [
@@ -51,7 +58,16 @@ async function main() {
     .filter((word) => !byTerm.has(word.term))
     .map((word) => word.term);
 
-  const words = selected.words.map((word, index) => {
+  const ids = new Set();
+  const terms = new Set();
+  const words = selected.words.map((word) => {
+    if (typeof word.term !== 'string' || !word.term.trim() || !word.meaning?.trim()
+      || !word.example?.trim() || !Array.isArray(word.tags)) throw new Error('词条缺少必填内容');
+    if (terms.has(word.term)) throw new Error(`重复词语：${word.term}`);
+    terms.add(word.term);
+    const id = word.id || `field-${createHash('sha256').update(word.term).digest('hex').slice(0, 16)}`;
+    if (!/^[a-zA-Z0-9_-]+$/.test(id) || ids.has(id)) throw new Error(`词条 ID 无效或重复：${word.term}`);
+    ids.add(id);
     const sourceWord = byTerm.get(word.term);
     const stageLabel = STAGE_LABELS[word.stage];
     if (!stageLabel) {
@@ -61,7 +77,7 @@ async function main() {
       PINYIN_OVERRIDES[word.term] ||
       pinyin(word.term, { toneType: 'symbol' });
     return {
-      id: `field-${String(index + 1).padStart(3, '0')}`,
+      id,
       term: word.term,
       reading,
       meaning: word.meaning,
@@ -79,7 +95,7 @@ async function main() {
     title: '家人与日常 · 口音测试',
     subtitle: `先家人称呼，再日常场景 · ${words.length} 词`,
     description:
-      '40 个词分三组：第一阶段家人称呼 → 第二阶段日常场景 → 第三阶段基础词汇。长辈按自家口音录，子孙听录音选释义；正式版再按方言 / 语言词书接入。',
+      `${words.length} 个词分三组：家人称呼 → 日常场景 → 基础词汇。长辈按自家口音录，子孙听录音选词语；家庭词库还可手动添加自家的词。`,
     level: '入门',
     total: words.length,
   };

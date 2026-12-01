@@ -10,7 +10,7 @@
     </view>
     <view class="title-xl">选一本，</view>
     <view class="title-xl">每天学几个。</view>
-    <view class="caption books-sub">先用普通话词表跑通录音流程，方言词书后续接入。</view>
+    <view class="caption books-sub">主书和家庭口音书都能选；家庭书至少录 1 条。</view>
   </view>
 
   <view
@@ -38,7 +38,7 @@
       <view class="book-meta">
         <text>{{mastered}} 个已掌握</text>
         <text class="book-meta-dot">·</text>
-        <text>拼音注音</text>
+        <text>三阶段词表</text>
       </view>
       <button class="primary-btn book-btn" catchtap="start">
         <image class="btn-icon" src="/assets/icons/book.png" mode="aspectFit" />
@@ -46,6 +46,64 @@
       </button>
     </view>
   </view>
+
+  <view
+    wx:if="{{family}}"
+    class="book-main family-book-card card fade-up"
+    hover-class="card-hover"
+    bindtap="openFamily"
+  >
+    <view class="book-main-cover family-cover">
+      <text class="cover-char">家</text>
+      <text class="cover-label" wx:if="{{family.available}}">
+        已录 {{family.totalWords}} 词
+      </text>
+      <text class="cover-label" wx:else>待录入</text>
+    </view>
+    <view class="book-main-body">
+      <view class="row-between">
+        <text class="title-md">家庭口音词书</text>
+        <text class="pill pill-light" wx:if="{{family.isRecommended}}">今日建议</text>
+        <text class="pill pill-warm" wx:elif="{{family.isSelected}}">当前</text>
+        <text class="pill pill-light" wx:elif="{{family.available}}">可学习</text>
+        <text class="pill pill-muted" wx:else>待录入</text>
+      </view>
+      <view class="caption book-desc">
+        {{family.available ? family.subtitle : '长辈先录 1 条，子孙就能开始听。'}}
+      </view>
+      <view class="book-bar-row" wx:if="{{family.available}}">
+        <view class="progress-track flex-1">
+          <view class="progress-fill" style="width: {{family.percent}}%"></view>
+        </view>
+        <text class="book-bar-text">
+          {{family.learned}} / {{family.totalWords}}
+        </text>
+      </view>
+      <view class="book-meta">
+        <text wx:if="{{family.available}}">
+          已录 {{family.totalWords}} / {{family.recordedTotal}}
+        </text>
+        <text wx:else>至少 1 条录音</text>
+        <text class="book-meta-dot">·</text>
+        <text wx:if="{{family.available}}">已听 {{family.learned}} 个</text>
+        <text wx:else>录完就能选</text>
+      </view>
+      <button
+        wx:if="{{family.available}}"
+        class="primary-btn book-btn"
+        catchtap="startFamily"
+      >
+        <image class="btn-icon" src="/assets/icons/speaker.png" mode="aspectFit" />
+        <text>听音选词</text>
+      </button>
+      <button wx:else class="secondary-btn book-btn" catchtap="recordFirst">
+        <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" />
+        <text>先录 1 条</text>
+      </button>
+    </view>
+  </view>
+
+  <button class="secondary-btn book-btn" bindtap="manageLibraries">家庭录入与词库管理</button>
 
   <view class="section-head row-between">
     <view class="row">
@@ -74,5 +132,5 @@
     <text class="upcoming-tag">{{item.tag}}</text>
   </view>
 
-  <view class="demo-note">演示版只有一本词书 · 30 个日常词</view>
+  <view class="demo-note">演示版有 2 本可用 · 主书 + 家庭录音</view>
 </view>

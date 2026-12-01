@@ -22,7 +22,7 @@
 - 仓库：https://github.com/zh-lx/pinyin-pro
 - 许可：MIT License，Copyright (c) 2022-present zh-lx
 - 用途：构建时根据词目生成拼音；仅作为开发依赖，不随小程序发布
-- 人工覆盖：`scripts/build-words.mjs` 中的 `PINYIN_OVERRIDES`（学生、朋友）
+- 人工覆盖：`scripts/build-words.mjs` 中的 `PINYIN_OVERRIDES`（轻声词、盛饭和夹菜等多音字）
 - 许可全文：`content/LICENSE-PINYIN-PRO.txt`
 
 > 未直接使用 HSK 源表中的拼音：源表对多音字存在错误（例如「看」给成 kān、「听」给成 yǐn）。

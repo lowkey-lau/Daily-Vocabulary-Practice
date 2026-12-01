@@ -1,0 +1,25 @@
+<view class="page libraries-page">
+  <view class="library-hero fade-up">
+    <view class="row"><image class="eyebrow-icon" src="/assets/icons/book.png" mode="aspectFit" /><text class="eyebrow">家庭词库</text></view>
+    <view class="title-xl">把家里的话，</view>
+    <view class="title-xl">分成几本小词库。</view>
+    <view class="caption library-intro">{{isRecorder ? '可以新建、改名、添加词条，也可以删掉暂时不用的词。' : '选一本听听家里的发音；录入模式可以管理词库。'}}</view>
+  </view>
+  <button wx:if="{{isRecorder}}" class="primary-btn library-create" bindtap="editLibrary">＋ 新建词库</button>
+  <button wx:else class="secondary-btn library-create" bindtap="enterRecorder">切换到家庭录入</button>
+  <view class="library-card card" wx:for="{{libraries}}" wx:key="id" data-id="{{item.id}}" bindtap="openWords">
+    <view class="row-between"><view class="title-md">{{item.title}}</view><text class="caption">{{item.total}} 个词</text></view>
+    <view class="progress-track library-track"><view class="progress-fill" style="width: {{item.percent}}%"></view></view>
+    <view class="caption">已录 {{item.recorded}} / {{item.total}} · {{item.total - item.recorded}} 个待录</view>
+    <view class="library-actions">
+      <button class="primary-btn library-open" data-id="{{item.id}}" catchtap="openWords">{{isRecorder ? '录入词条' : '查看词条'}}</button>
+      <button wx:if="{{item.recorded}}" class="secondary-btn library-listen" data-id="{{item.id}}" catchtap="startLearning">听这本</button>
+    </view>
+    <view wx:if="{{isRecorder}}" class="library-manage">
+      <text class="text-btn" data-id="{{item.id}}" catchtap="editLibrary">改名</text>
+      <text class="library-delete" data-id="{{item.id}}" catchtap="removeLibrary">删除词库</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!libraries.length}}"><view class="title-md">还没有词库</view><view class="caption">新建一本，先放进几个最熟悉的词。</view></view>
+  <view class="caption library-note">只管理当前设备的家庭词条与录音，主词书不会被删除。</view>
+</view>

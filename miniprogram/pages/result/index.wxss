@@ -115,14 +115,6 @@
   font-weight: 600;
 }
 
-.wrong-reading {
-  display: block;
-  margin-top: 2rpx;
-  font-size: 22rpx;
-  color: var(--jade);
-  letter-spacing: 1rpx;
-}
-
 .wrong-meaning {
   margin-left: 20rpx;
   font-size: 26rpx;

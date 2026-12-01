@@ -2,31 +2,12 @@
   padding-top: 20rpx;
 }
 
-.record-top {
-  margin-bottom: 18rpx;
+.record-step {
+  margin-bottom: 12rpx;
 }
 
-.back-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64rpx;
-  height: 64rpx;
-  margin-left: -12rpx;
-  border-radius: 50%;
-  color: var(--jade);
-  font-size: 44rpx;
-  line-height: 1;
-}
-
-.record-title {
-  font-size: 26rpx;
-  letter-spacing: 2rpx;
-  color: var(--muted);
-}
-
-.record-count {
-  font-size: 24rpx;
+.record-step-text {
+  font-size: 23rpx;
   color: var(--muted);
 }
 
@@ -45,6 +26,53 @@
   color: var(--jade);
   font-size: 22rpx;
   font-weight: 600;
+}
+
+.voice-picker {
+  margin-bottom: 18rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 24rpx;
+  background: var(--card);
+}
+
+.voice-picker-label {
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.voice-picker-current {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--jade);
+}
+
+.voice-chips {
+  display: flex;
+  margin-top: 12rpx;
+}
+
+.voice-chip {
+  padding: 10rpx 24rpx;
+  border-radius: 20rpx;
+  background: #f1eadc;
+  color: var(--muted);
+  font-size: 23rpx;
+}
+
+.voice-chip + .voice-chip {
+  margin-left: 12rpx;
+}
+
+.voice-chip.is-active {
+  background: var(--jade);
+  color: #fffdf8;
+}
+
+.voice-picker-note {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #a39a8c;
 }
 
 .word-card {
@@ -165,6 +193,21 @@
   margin-top: 8rpx;
   font-size: 22rpx;
   color: var(--muted);
+}
+
+.record-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 176rpx;
+  height: 64rpx;
+  margin-top: 20rpx;
+  padding: 0 28rpx;
+  border-radius: 32rpx;
+  background: var(--coral-soft);
+  color: var(--coral);
+  font-size: 24rpx;
+  font-weight: 600;
 }
 
 .record-actions {

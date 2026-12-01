@@ -212,6 +212,486 @@ export const WORDS: Word[] = [
     "stageLabel": "第一阶段 · 家人称呼"
   },
   {
+    "id": "field-041",
+    "term": "伯伯",
+    "reading": "bó bo",
+    "meaning": "父亲的哥哥",
+    "pos": "名词",
+    "example": "伯伯带我们去看花。",
+    "exampleMeaning": "介绍家人：父亲的哥哥。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-042",
+    "term": "伯母",
+    "reading": "bó mǔ",
+    "meaning": "父亲哥哥的妻子",
+    "pos": "名词",
+    "example": "伯母请大家吃饭。",
+    "exampleMeaning": "介绍家人：父亲哥哥的妻子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-043",
+    "term": "叔叔",
+    "reading": "shū shu",
+    "meaning": "父亲的弟弟",
+    "pos": "名词",
+    "example": "叔叔来家里做客。",
+    "exampleMeaning": "介绍家人：父亲的弟弟。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-044",
+    "term": "婶婶",
+    "reading": "shěn shen",
+    "meaning": "父亲弟弟的妻子",
+    "pos": "名词",
+    "example": "婶婶正在择菜。",
+    "exampleMeaning": "介绍家人：父亲弟弟的妻子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-045",
+    "term": "姑姑",
+    "reading": "gū gu",
+    "meaning": "父亲的姐妹",
+    "pos": "名词",
+    "example": "姑姑给我讲故事。",
+    "exampleMeaning": "介绍家人：父亲的姐妹。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-046",
+    "term": "姑父",
+    "reading": "gū fu",
+    "meaning": "父亲姐妹的丈夫",
+    "pos": "名词",
+    "example": "姑父在门口等我们。",
+    "exampleMeaning": "介绍家人：父亲姐妹的丈夫。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-047",
+    "term": "舅舅",
+    "reading": "jiù jiu",
+    "meaning": "母亲的兄弟",
+    "pos": "名词",
+    "example": "舅舅带来一篮水果。",
+    "exampleMeaning": "介绍家人：母亲的兄弟。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-048",
+    "term": "舅妈",
+    "reading": "jiù mā",
+    "meaning": "母亲兄弟的妻子",
+    "pos": "名词",
+    "example": "舅妈教我包饺子。",
+    "exampleMeaning": "介绍家人：母亲兄弟的妻子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-049",
+    "term": "姨妈",
+    "reading": "yí mā",
+    "meaning": "母亲的姐妹",
+    "pos": "名词",
+    "example": "姨妈住在附近。",
+    "exampleMeaning": "介绍家人：母亲的姐妹。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-050",
+    "term": "姨父",
+    "reading": "yí fù",
+    "meaning": "母亲姐妹的丈夫",
+    "pos": "名词",
+    "example": "姨父帮忙搬桌子。",
+    "exampleMeaning": "介绍家人：母亲姐妹的丈夫。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-051",
+    "term": "堂哥",
+    "reading": "táng gē",
+    "meaning": "父亲兄弟家比自己年长的儿子",
+    "pos": "名词",
+    "example": "堂哥陪我去买书。",
+    "exampleMeaning": "介绍家人：父亲兄弟家比自己年长的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-052",
+    "term": "堂姐",
+    "reading": "táng jiě",
+    "meaning": "父亲兄弟家比自己年长的女儿",
+    "pos": "名词",
+    "example": "堂姐教我唱家乡歌。",
+    "exampleMeaning": "介绍家人：父亲兄弟家比自己年长的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-053",
+    "term": "堂弟",
+    "reading": "táng dì",
+    "meaning": "父亲兄弟家比自己年幼的儿子",
+    "pos": "名词",
+    "example": "堂弟今天来我家玩。",
+    "exampleMeaning": "介绍家人：父亲兄弟家比自己年幼的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-054",
+    "term": "堂妹",
+    "reading": "táng mèi",
+    "meaning": "父亲兄弟家比自己年幼的女儿",
+    "pos": "名词",
+    "example": "堂妹喜欢画画。",
+    "exampleMeaning": "介绍家人：父亲兄弟家比自己年幼的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-055",
+    "term": "表哥",
+    "reading": "biǎo gē",
+    "meaning": "姑、舅或姨家比自己年长的儿子",
+    "pos": "名词",
+    "example": "表哥带我认路。",
+    "exampleMeaning": "介绍家人：姑、舅或姨家比自己年长的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-056",
+    "term": "表姐",
+    "reading": "biǎo jiě",
+    "meaning": "姑、舅或姨家比自己年长的女儿",
+    "pos": "名词",
+    "example": "表姐帮我整理书包。",
+    "exampleMeaning": "介绍家人：姑、舅或姨家比自己年长的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-057",
+    "term": "表弟",
+    "reading": "biǎo dì",
+    "meaning": "姑、舅或姨家比自己年幼的儿子",
+    "pos": "名词",
+    "example": "表弟在院子里踢球。",
+    "exampleMeaning": "介绍家人：姑、舅或姨家比自己年幼的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-058",
+    "term": "表妹",
+    "reading": "biǎo mèi",
+    "meaning": "姑、舅或姨家比自己年幼的女儿",
+    "pos": "名词",
+    "example": "表妹想听外婆讲故事。",
+    "exampleMeaning": "介绍家人：姑、舅或姨家比自己年幼的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-059",
+    "term": "丈夫",
+    "reading": "zhàng fu",
+    "meaning": "结婚后女方对配偶的称谓",
+    "pos": "名词",
+    "example": "她和丈夫一起做晚饭。",
+    "exampleMeaning": "介绍家人：结婚后女方对配偶的称谓。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-060",
+    "term": "妻子",
+    "reading": "qī zi",
+    "meaning": "结婚后男方对配偶的称谓",
+    "pos": "名词",
+    "example": "他陪妻子去散步。",
+    "exampleMeaning": "介绍家人：结婚后男方对配偶的称谓。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-061",
+    "term": "岳父",
+    "reading": "yuè fù",
+    "meaning": "妻子的父亲",
+    "pos": "名词",
+    "example": "周末我们去看岳父。",
+    "exampleMeaning": "介绍家人：妻子的父亲。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-062",
+    "term": "岳母",
+    "reading": "yuè mǔ",
+    "meaning": "妻子的母亲",
+    "pos": "名词",
+    "example": "岳母做了一锅汤。",
+    "exampleMeaning": "介绍家人：妻子的母亲。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-063",
+    "term": "公公",
+    "reading": "gōng gong",
+    "meaning": "丈夫的父亲",
+    "pos": "名词",
+    "example": "她请公公一起吃饭。",
+    "exampleMeaning": "介绍家人：丈夫的父亲。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-064",
+    "term": "婆婆",
+    "reading": "pó po",
+    "meaning": "丈夫的母亲",
+    "pos": "名词",
+    "example": "她和婆婆一起买菜。",
+    "exampleMeaning": "介绍家人：丈夫的母亲。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-065",
+    "term": "孙子",
+    "reading": "sūn zi",
+    "meaning": "儿子的儿子",
+    "pos": "名词",
+    "example": "爷爷牵着孙子的手。",
+    "exampleMeaning": "介绍家人：儿子的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-066",
+    "term": "孙女",
+    "reading": "sūn nǚ",
+    "meaning": "儿子的女儿",
+    "pos": "名词",
+    "example": "奶奶教孙女认花。",
+    "exampleMeaning": "介绍家人：儿子的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-067",
+    "term": "外孙",
+    "reading": "wài sūn",
+    "meaning": "女儿的儿子",
+    "pos": "名词",
+    "example": "外公陪外孙下棋。",
+    "exampleMeaning": "介绍家人：女儿的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-068",
+    "term": "外孙女",
+    "reading": "wài sūn nǚ",
+    "meaning": "女儿的女儿",
+    "pos": "名词",
+    "example": "外婆给外孙女梳头。",
+    "exampleMeaning": "介绍家人：女儿的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-069",
+    "term": "侄子",
+    "reading": "zhí zi",
+    "meaning": "兄弟的儿子",
+    "pos": "名词",
+    "example": "侄子背着新书包。",
+    "exampleMeaning": "介绍家人：兄弟的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-070",
+    "term": "侄女",
+    "reading": "zhí nǚ",
+    "meaning": "兄弟的女儿",
+    "pos": "名词",
+    "example": "侄女送来一张画。",
+    "exampleMeaning": "介绍家人：兄弟的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-071",
+    "term": "外甥",
+    "reading": "wài shēng",
+    "meaning": "姐妹的儿子",
+    "pos": "名词",
+    "example": "舅舅带外甥去公园。",
+    "exampleMeaning": "介绍家人：姐妹的儿子。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
+    "id": "field-072",
+    "term": "外甥女",
+    "reading": "wài sheng nǚ",
+    "meaning": "姐妹的女儿",
+    "pos": "名词",
+    "example": "姨妈陪外甥女看书。",
+    "exampleMeaning": "介绍家人：姐妹的女儿。",
+    "tags": [
+      "家庭",
+      "称呼"
+    ],
+    "stage": "family",
+    "stageLabel": "第一阶段 · 家人称呼"
+  },
+  {
     "id": "field-014",
     "term": "吃饭",
     "reading": "chī fàn",
@@ -427,6 +907,681 @@ export const WORDS: Word[] = [
     "stageLabel": "第二阶段 · 日常场景"
   },
   {
+    "id": "field-073",
+    "term": "早上好",
+    "reading": "zǎo shàng hǎo",
+    "meaning": "早晨见面时的问候",
+    "pos": "短语",
+    "example": "起床后，我对家人说早上好。",
+    "exampleMeaning": "日常表达：早晨见面时的问候。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-074",
+    "term": "晚安",
+    "reading": "wǎn ān",
+    "meaning": "晚上休息前的问候",
+    "pos": "短语",
+    "example": "睡觉前，跟奶奶说晚安。",
+    "exampleMeaning": "日常表达：晚上休息前的问候。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-075",
+    "term": "谢谢",
+    "reading": "xiè xie",
+    "meaning": "表达感谢的话",
+    "pos": "短语",
+    "example": "收到帮助时说谢谢。",
+    "exampleMeaning": "日常表达：表达感谢的话。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-076",
+    "term": "对不起",
+    "reading": "duì bu qǐ",
+    "meaning": "表达歉意的话",
+    "pos": "短语",
+    "example": "碰到了别人，要说对不起。",
+    "exampleMeaning": "日常表达：表达歉意的话。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-077",
+    "term": "没关系",
+    "reading": "méi guān xi",
+    "meaning": "表示不介意或安慰对方",
+    "pos": "短语",
+    "example": "别着急，这点小事没关系。",
+    "exampleMeaning": "日常表达：表示不介意或安慰对方。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-078",
+    "term": "请进",
+    "reading": "qǐng jìn",
+    "meaning": "礼貌地邀请对方进来",
+    "pos": "短语",
+    "example": "有人敲门，我说请进。",
+    "exampleMeaning": "日常表达：礼貌地邀请对方进来。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-079",
+    "term": "再见",
+    "reading": "zài jiàn",
+    "meaning": "分别时的告别用语",
+    "pos": "短语",
+    "example": "出门前，我向家人说再见。",
+    "exampleMeaning": "日常表达：分别时的告别用语。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-080",
+    "term": "小心点",
+    "reading": "xiǎo xīn diǎn",
+    "meaning": "提醒对方注意安全",
+    "pos": "短语",
+    "example": "路滑，走路小心点。",
+    "exampleMeaning": "日常表达：提醒对方注意安全。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-081",
+    "term": "慢慢来",
+    "reading": "màn màn lái",
+    "meaning": "提醒对方放慢速度、不着急",
+    "pos": "短语",
+    "example": "饭还烫，慢慢来。",
+    "exampleMeaning": "日常表达：提醒对方放慢速度、不着急。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-082",
+    "term": "等一下",
+    "reading": "děng yí xià",
+    "meaning": "请对方稍等片刻",
+    "pos": "短语",
+    "example": "等一下，我去拿钥匙。",
+    "exampleMeaning": "日常表达：请对方稍等片刻。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-083",
+    "term": "刷牙",
+    "reading": "shuā yá",
+    "meaning": "用牙刷清洁牙齿",
+    "pos": "短语",
+    "example": "每天早晚都要刷牙。",
+    "exampleMeaning": "日常表达：用牙刷清洁牙齿。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-084",
+    "term": "洗脸",
+    "reading": "xǐ liǎn",
+    "meaning": "用水清洁脸部",
+    "pos": "短语",
+    "example": "起床后先去洗脸。",
+    "exampleMeaning": "日常表达：用水清洁脸部。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-085",
+    "term": "洗手",
+    "reading": "xǐ shǒu",
+    "meaning": "用水清洁双手",
+    "pos": "短语",
+    "example": "吃饭以前要洗手。",
+    "exampleMeaning": "日常表达：用水清洁双手。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-086",
+    "term": "洗澡",
+    "reading": "xǐ zǎo",
+    "meaning": "用水清洁身体",
+    "pos": "短语",
+    "example": "出了一身汗，回家洗澡。",
+    "exampleMeaning": "日常表达：用水清洁身体。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-087",
+    "term": "穿衣服",
+    "reading": "chuān yī fu",
+    "meaning": "把衣服穿到身上",
+    "pos": "短语",
+    "example": "天凉了，快穿衣服。",
+    "exampleMeaning": "日常表达：把衣服穿到身上。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-088",
+    "term": "换鞋",
+    "reading": "huàn xié",
+    "meaning": "把脚上的鞋换成另一双",
+    "pos": "短语",
+    "example": "进屋以后先换鞋。",
+    "exampleMeaning": "日常表达：把脚上的鞋换成另一双。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-089",
+    "term": "出门",
+    "reading": "chū mén",
+    "meaning": "离开家到外面去",
+    "pos": "短语",
+    "example": "出门记得带钥匙。",
+    "exampleMeaning": "日常表达：离开家到外面去。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-090",
+    "term": "散步",
+    "reading": "sàn bù",
+    "meaning": "慢慢地走走、活动身体",
+    "pos": "短语",
+    "example": "晚饭后我们一起散步。",
+    "exampleMeaning": "日常表达：慢慢地走走、活动身体。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-091",
+    "term": "买东西",
+    "reading": "mǎi dōng xi",
+    "meaning": "付钱购买需要的物品",
+    "pos": "短语",
+    "example": "妈妈去商店买东西。",
+    "exampleMeaning": "日常表达：付钱购买需要的物品。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-092",
+    "term": "付钱",
+    "reading": "fù qián",
+    "meaning": "把应付的款项交给对方",
+    "pos": "短语",
+    "example": "买好东西以后去付钱。",
+    "exampleMeaning": "日常表达：把应付的款项交给对方。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-093",
+    "term": "多少钱",
+    "reading": "duō shao qián",
+    "meaning": "询问价格的话",
+    "pos": "短语",
+    "example": "这一篮青菜多少钱？",
+    "exampleMeaning": "日常表达：询问价格的话。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-094",
+    "term": "找钱",
+    "reading": "zhǎo qián",
+    "meaning": "付款后把多收的钱退回",
+    "pos": "短语",
+    "example": "阿姨还没有找钱给我。",
+    "exampleMeaning": "日常表达：付款后把多收的钱退回。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-095",
+    "term": "开门",
+    "reading": "kāi mén",
+    "meaning": "把关着的门打开",
+    "pos": "短语",
+    "example": "听见敲门声，我去开门。",
+    "exampleMeaning": "日常表达：把关着的门打开。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-096",
+    "term": "关门",
+    "reading": "guān mén",
+    "meaning": "把开着的门关上",
+    "pos": "短语",
+    "example": "出门的时候记得关门。",
+    "exampleMeaning": "日常表达：把开着的门关上。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-097",
+    "term": "开灯",
+    "reading": "kāi dēng",
+    "meaning": "让电灯亮起来",
+    "pos": "短语",
+    "example": "天黑了，请开灯。",
+    "exampleMeaning": "日常表达：让电灯亮起来。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-098",
+    "term": "关灯",
+    "reading": "guān dēng",
+    "meaning": "让电灯熄灭",
+    "pos": "短语",
+    "example": "睡觉前要关灯。",
+    "exampleMeaning": "日常表达：让电灯熄灭。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-099",
+    "term": "拿碗",
+    "reading": "ná wǎn",
+    "meaning": "把碗取过来",
+    "pos": "短语",
+    "example": "帮奶奶拿碗，一会儿开饭。",
+    "exampleMeaning": "日常表达：把碗取过来。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-100",
+    "term": "盛饭",
+    "reading": "chéng fàn",
+    "meaning": "把饭装进碗里",
+    "pos": "短语",
+    "example": "我给爷爷盛饭。",
+    "exampleMeaning": "日常表达：把饭装进碗里。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-101",
+    "term": "夹菜",
+    "reading": "jiā cài",
+    "meaning": "用筷子把菜取到碗里",
+    "pos": "短语",
+    "example": "小朋友正在学着夹菜。",
+    "exampleMeaning": "日常表达：用筷子把菜取到碗里。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-102",
+    "term": "洗衣服",
+    "reading": "xǐ yī fu",
+    "meaning": "把脏衣物洗干净",
+    "pos": "短语",
+    "example": "周末我们一起洗衣服。",
+    "exampleMeaning": "日常表达：把脏衣物洗干净。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-103",
+    "term": "晾衣服",
+    "reading": "liàng yī fu",
+    "meaning": "把洗好的衣物挂起来晾干",
+    "pos": "短语",
+    "example": "太阳出来了，可以晾衣服。",
+    "exampleMeaning": "日常表达：把洗好的衣物挂起来晾干。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-104",
+    "term": "收衣服",
+    "reading": "shōu yī fu",
+    "meaning": "把晾在外面的衣物收回来",
+    "pos": "短语",
+    "example": "快下雨了，先去收衣服。",
+    "exampleMeaning": "日常表达：把晾在外面的衣物收回来。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-105",
+    "term": "倒垃圾",
+    "reading": "dǎo lā jī",
+    "meaning": "把垃圾送到指定的地方",
+    "pos": "短语",
+    "example": "出门时顺便倒垃圾。",
+    "exampleMeaning": "日常表达：把垃圾送到指定的地方。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-106",
+    "term": "收拾",
+    "reading": "shōu shi",
+    "meaning": "把散乱的东西整理好",
+    "pos": "短语",
+    "example": "吃完饭一起收拾桌子。",
+    "exampleMeaning": "日常表达：把散乱的东西整理好。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-107",
+    "term": "休息",
+    "reading": "xiū xi",
+    "meaning": "暂停活动，让身体放松",
+    "pos": "短语",
+    "example": "忙了半天，坐下来休息。",
+    "exampleMeaning": "日常表达：暂停活动，让身体放松。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-108",
+    "term": "看病",
+    "reading": "kàn bìng",
+    "meaning": "找医生检查或治疗身体",
+    "pos": "短语",
+    "example": "身体不舒服就去看病。",
+    "exampleMeaning": "日常表达：找医生检查或治疗身体。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-109",
+    "term": "坐车",
+    "reading": "zuò chē",
+    "meaning": "乘坐车辆出行",
+    "pos": "短语",
+    "example": "明天坐车去外婆家。",
+    "exampleMeaning": "日常表达：乘坐车辆出行。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-110",
+    "term": "走路",
+    "reading": "zǒu lù",
+    "meaning": "用双脚步行前进",
+    "pos": "短语",
+    "example": "学校很近，可以走路去。",
+    "exampleMeaning": "日常表达：用双脚步行前进。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-111",
+    "term": "刮风",
+    "reading": "guā fēng",
+    "meaning": "空气流动形成风",
+    "pos": "短语",
+    "example": "外面刮风了，把窗关好。",
+    "exampleMeaning": "日常表达：空气流动形成风。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-112",
+    "term": "天冷",
+    "reading": "tiān lěng",
+    "meaning": "天气寒冷",
+    "pos": "短语",
+    "example": "今天很冷，天冷要多穿一点。",
+    "exampleMeaning": "日常表达：天气寒冷。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-113",
+    "term": "天热",
+    "reading": "tiān rè",
+    "meaning": "天气炎热",
+    "pos": "短语",
+    "example": "天热的时候要记得喝水。",
+    "exampleMeaning": "日常表达：天气炎热。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-114",
+    "term": "饿了",
+    "reading": "è le",
+    "meaning": "感到需要吃东西",
+    "pos": "短语",
+    "example": "我饿了，想吃点饭。",
+    "exampleMeaning": "日常表达：感到需要吃东西。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-115",
+    "term": "饱了",
+    "reading": "bǎo le",
+    "meaning": "吃了足够的食物",
+    "pos": "短语",
+    "example": "我吃饱了，不用再添饭。",
+    "exampleMeaning": "日常表达：吃了足够的食物。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-116",
+    "term": "口渴",
+    "reading": "kǒu kě",
+    "meaning": "感到需要喝水",
+    "pos": "短语",
+    "example": "走了很久，我有点口渴。",
+    "exampleMeaning": "日常表达：感到需要喝水。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
+    "id": "field-117",
+    "term": "不舒服",
+    "reading": "bù shū fu",
+    "meaning": "身体感觉不适",
+    "pos": "短语",
+    "example": "奶奶说今天有点不舒服。",
+    "exampleMeaning": "日常表达：身体感觉不适。",
+    "tags": [
+      "日常",
+      "场景"
+    ],
+    "stage": "daily",
+    "stageLabel": "第二阶段 · 日常场景"
+  },
+  {
     "id": "field-029",
     "term": "米饭",
     "reading": "mǐ fàn",
@@ -599,10 +1754,10 @@ export const WORDS: Word[] = [
 export const BOOK = {
   "id": "field-family-daily-test",
   "title": "家人与日常 · 口音测试",
-  "subtitle": "先家人称呼，再日常场景 · 40 词",
-  "description": "40 个词分三组：第一阶段家人称呼 → 第二阶段日常场景 → 第三阶段基础词汇。长辈按自家口音录，子孙听录音选释义；正式版再按方言 / 语言词书接入。",
+  "subtitle": "先家人称呼，再日常场景 · 117 词",
+  "description": "117 个词分三组：家人称呼 → 日常场景 → 基础词汇。长辈按自家口音录，子孙听录音选词语；家庭词库还可手动添加自家的词。",
   "level": "入门",
-  "total": 40
+  "total": 117
 };
 
 export const UPCOMING_BOOKS = [

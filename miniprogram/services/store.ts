@@ -1,7 +1,15 @@
 import { BOOK, WORDS, Word } from '../data/words';
+import { findFamilyWord } from './family-catalog';
+import {
+  cloudLogin,
+  markCloudReady,
+  pullCloudProgress,
+  queueCloudPush,
+} from './cloud-service';
 
-const STORAGE_KEY = 'daily_vocab_demo_v4';
-const STATE_VERSION = 4;
+const STORAGE_KEY = 'daily_vocab_demo_v5';
+const LEGACY_STORAGE_KEY = 'daily_vocab_demo_v4';
+const STATE_VERSION = 5;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const BOX_INTERVALS = [0, 1, 3, 7, 15, 30];
 
@@ -85,8 +93,11 @@ export type HomeData = {
 
 type AppState = {
   version: number;
+  updatedAt: number;
   settings: Settings;
   currentBookId: string;
+  selectedBookId: string;
+  lastStudiedBookId: string;
   wordStates: Record<string, WordState>;
   day: DayRecord;
   history: Record<string, { answered: number; correct: number }>;
@@ -98,8 +109,11 @@ type AppState = {
 function defaultState(): AppState {
   return {
     version: STATE_VERSION,
+    updatedAt: 0,
     settings: { dailyNew: 5, sound: true },
     currentBookId: BOOK.id,
+    selectedBookId: '',
+    lastStudiedBookId: '',
     wordStates: {},
     day: {
       date: '',
@@ -120,12 +134,21 @@ function defaultState(): AppState {
 
 function loadState(): AppState {
   try {
-    const parsed = wx.getStorageSync(STORAGE_KEY);
-    if (parsed && parsed.version === STATE_VERSION) {
+    let parsed = wx.getStorageSync(STORAGE_KEY);
+    if (!parsed || (parsed.version !== STATE_VERSION && parsed.version !== 4)) {
+      parsed = wx.getStorageSync(LEGACY_STORAGE_KEY);
+    }
+    if (parsed && (parsed.version === STATE_VERSION || parsed.version === 4)) {
       const base = defaultState();
+      const hasLearned = Object.keys(parsed.wordStates || {}).length > 0;
       return {
         ...base,
         ...parsed,
+        version: STATE_VERSION,
+        updatedAt: Number(parsed.updatedAt) || 0,
+        selectedBookId: parsed.selectedBookId || '',
+        lastStudiedBookId:
+          parsed.lastStudiedBookId || (hasLearned ? BOOK.id : ''),
         settings: { ...base.settings, ...(parsed.settings || {}) },
         day: { ...base.day, ...(parsed.day || {}) },
         streak: { ...base.streak, ...(parsed.streak || {}) },
@@ -144,7 +167,87 @@ function loadState(): AppState {
 let state: AppState = loadState();
 
 function save(): void {
+  state.updatedAt = Date.now();
   wx.setStorageSync(STORAGE_KEY, state);
+  queueCloudPush(getCloudSnapshot(), state.updatedAt);
+}
+
+export function getSelectedBookId(): string {
+  return state.selectedBookId;
+}
+
+export function getLastStudiedBookId(): string {
+  return state.lastStudiedBookId;
+}
+
+export function selectBook(bookId: 'main' | 'family'): void {
+  state.selectedBookId = bookId;
+  state.lastStudiedBookId = bookId;
+  save();
+}
+
+export function getLearnedCountForIds(ids: string[]): number {
+  return ids.filter((id) => Boolean(state.wordStates[id])).length;
+}
+
+export function getCloudSnapshot(): Record<string, unknown> {
+  return {
+    selectedBookId: state.selectedBookId,
+    lastStudiedBookId: state.lastStudiedBookId,
+    wordStates: state.wordStates,
+    day: state.day,
+    history: state.history,
+    streak: state.streak,
+    wrong: state.wrong,
+    settings: state.settings,
+    lastResult: state.lastResult,
+    updatedAt: state.updatedAt,
+  };
+}
+
+function hasMeaningfulLocalData(): boolean {
+  return (
+    Object.keys(state.wordStates).length > 0 ||
+    Object.keys(state.history).length > 0 ||
+    Object.keys(state.wrong).length > 0
+  );
+}
+
+function applyCloudProgress(progress: Record<string, any>, updatedAt: number): void {
+  const base = defaultState();
+  state = {
+    ...base,
+    ...progress,
+    version: STATE_VERSION,
+    updatedAt: Number(updatedAt) || Number(progress.updatedAt) || 0,
+    settings: { ...base.settings, ...(progress.settings || {}) },
+    day: { ...base.day, ...(progress.day || {}) },
+    streak: { ...base.streak, ...(progress.streak || {}) },
+    wordStates: progress.wordStates || {},
+    history: progress.history || {},
+    wrong: progress.wrong || {},
+    lastResult: progress.lastResult || null,
+  };
+  wx.setStorageSync(STORAGE_KEY, state);
+  ensureDay();
+}
+
+export async function syncCloud(): Promise<void> {
+  const id = await cloudLogin();
+  if (!id) return;
+
+  const remote = await pullCloudProgress();
+  if (remote) {
+    const remoteAt = remote.updatedAt || 0;
+    if (!hasMeaningfulLocalData() || remoteAt > state.updatedAt) {
+      applyCloudProgress(remote.progress, remoteAt);
+    } else {
+      queueCloudPush(getCloudSnapshot(), state.updatedAt);
+    }
+  } else {
+    queueCloudPush(getCloudSnapshot(), state.updatedAt);
+  }
+  markCloudReady();
 }
 
 export function dateKey(date: Date = new Date()): string {
@@ -191,7 +294,7 @@ function interleave(a: string[], b: string[]): string[] {
 }
 
 function findWord(id: string): Word | undefined {
-  return WORDS.find((w) => w.id === id);
+  return WORDS.find((w) => w.id === id) || findFamilyWord(id);
 }
 
 function isSimilar(a: string, b: string): boolean {
@@ -211,7 +314,7 @@ export function ensureDay(): AppState {
 
   const now = Date.now();
   const reviewIds = Object.entries(state.wordStates)
-    .filter(([, s]) => s.status !== 'mastered' && s.dueAt <= now)
+    .filter(([id, s]) => WORDS.some((word) => word.id === id) && s.status !== 'mastered' && s.dueAt <= now)
     .sort((a, b) => a[1].dueAt - b[1].dueAt)
     .map(([id]) => id)
     .filter((id) => !newIds.includes(id))
@@ -308,10 +411,15 @@ function touchStreak(): void {
 export function submitAnswer(
   wordId: string,
   correct: boolean,
-  inPlan: boolean
+  inPlan: boolean,
+  bookId?: 'main' | 'family'
 ): void {
   ensureDay();
   const now = Date.now();
+  if (bookId) {
+    state.selectedBookId = bookId;
+  }
+  state.lastStudiedBookId = bookId || state.selectedBookId || 'main';
   const existing = state.wordStates[wordId];
   const ws: WordState = existing || {
     box: 0,
@@ -394,10 +502,8 @@ export function getHome(): HomeData {
   const total = state.day.planIds.length;
   const answered = state.day.answeredIds.length;
   const remaining = Math.max(0, total - answered);
-  const learned = Object.keys(state.wordStates).length;
-  const mastered = Object.values(state.wordStates).filter(
-    (s) => s.status === 'mastered'
-  ).length;
+  const learned = WORDS.filter((word) => Boolean(state.wordStates[word.id])).length;
+  const mastered = WORDS.filter((word) => state.wordStates[word.id]?.status === 'mastered').length;
   const remainingNew = WORDS.filter(
     (w) => !state.wordStates[w.id]
   ).length;
@@ -622,10 +728,8 @@ export function getBookDetail(): {
   samples: Array<{ term: string; reading: string; meaning: string }>;
 } {
   ensureDay();
-  const learned = Object.keys(state.wordStates).length;
-  const mastered = Object.values(state.wordStates).filter(
-    (s) => s.status === 'mastered'
-  ).length;
+  const learned = WORDS.filter((word) => Boolean(state.wordStates[word.id])).length;
+  const mastered = WORDS.filter((word) => state.wordStates[word.id]?.status === 'mastered').length;
   return {
     title: BOOK.title,
     subtitle: BOOK.subtitle,

@@ -9,133 +9,194 @@
       <text class="eyebrow">家庭口音词库 · 本地原型</text>
     </view>
     <view class="title-xl">{{familyName}}</view>
-    <view class="caption family-sub">{{hometown}} · 爷爷的发音</view>
+    <view class="caption family-sub">{{hometown}} · 家里的说法</view>
   </view>
 
-  <view class="family-progress card-dark fade-up">
-    <view class="row-between">
-      <text class="family-progress-label">爷爷已录</text>
-      <text class="family-progress-count">
-        {{recordedCount}} / {{totalWords}}
-      </text>
+  <view class="mode-choose fade-up" wx:if="{{!hasMode}}">
+    <view class="mode-choose-title">今天想做什么？</view>
+    <view class="caption mode-choose-sub">选一次，之后会记住；随时能切换。</view>
+    <view class="mode-existing" wx:if="{{hasRecordings}}">
+      家里已经有 {{recordedCount}} 个词
     </view>
-    <view class="family-track">
-      <view class="family-fill" style="width: {{percent}}%"></view>
-    </view>
-    <view class="family-progress-note" wx:if="{{hasRecordings}}">
-      已经可以听 {{recordedCount}} 个家里的词 · 先家人，再日常
-    </view>
-    <view class="family-progress-note" wx:else>
-      第一步：把爸爸妈妈、爷爷奶奶叫对
-    </view>
-    <button class="primary-btn light family-btn" bindtap="startRecording">
-      <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" />
-      <text>长辈录音</text>
-    </button>
-  </view>
 
-  <view class="stage-grid">
-    <view class="stage-mini" wx:for="{{stages}}" wx:key="key">
-      <view class="stage-mini-head">
-        <text class="stage-mini-label">{{item.label}}</text>
-        <text class="stage-mini-count">{{item.recorded}}/{{item.total}}</text>
-      </view>
-      <view class="stage-mini-track">
-        <view class="stage-mini-fill" style="width: {{item.percent}}%"></view>
-      </view>
-    </view>
-  </view>
-
-  <view class="family-actions">
-    <button class="secondary-btn family-action" bindtap="startPractice">
-      <image
-        class="btn-icon"
-        src="/assets/icons/speaker.png"
-        mode="aspectFit"
-      />
-      <text>听音选义</text>
-    </button>
-    <button class="secondary-btn family-action" bindtap="openWords">
-      <image class="btn-icon" src="/assets/icons/book.png" mode="aspectFit" />
-      <text>家庭词库</text>
-    </button>
-  </view>
-
-  <view class="section-head row-between">
-    <view class="row">
-      <image
-        class="section-icon"
-        src="/assets/icons/house.png"
-        mode="aspectFit"
-      />
-      <text class="title-md">家庭成员</text>
-    </view>
-    <text class="caption">本地模拟</text>
-  </view>
-  <view class="card members-card">
-    <view class="member-row" wx:for="{{members}}" wx:key="id">
-      <view class="member-avatar">{{item.initial}}</view>
-      <view class="flex-1">
-        <view class="member-name">{{item.name}}</view>
-        <view class="caption">{{item.role}}</view>
-      </view>
-      <text class="member-status">{{item.status}}</text>
-    </view>
-  </view>
-
-  <view class="section-head row-between">
-    <view class="row">
-      <image
-        class="section-icon"
-        src="/assets/icons/book.png"
-        mode="aspectFit"
-      />
-      <text class="title-md">最近录的</text>
-    </view>
-    <text class="text-btn" wx:if="{{hasRecordings}}" bindtap="openWords">
-      全部 ›
-    </text>
-  </view>
-
-  <view class="card recent-card" wx:if="{{hasRecordings}}">
     <view
-      class="recent-row"
-      wx:for="{{recent}}"
-      wx:key="id"
+      class="mode-card mode-record"
+      hover-class="card-hover"
+      data-mode="record"
+      bindtap="chooseMode"
+    >
+      <view class="mode-icon mode-icon-record">
+        <image class="mode-icon-img" src="/assets/icons/mic.png" mode="aspectFit" />
+      </view>
+      <view class="flex-1 mode-copy">
+        <view class="mode-title">我来录音</view>
+        <view class="caption">按家里的说法录，一屏一词</view>
+      </view>
+      <text class="mode-arrow">›</text>
+    </view>
+
+    <view
+      class="mode-card mode-learn"
+      hover-class="card-hover"
+      data-mode="learn"
+      bindtap="chooseMode"
+    >
+      <view class="mode-icon mode-icon-learn">
+        <image class="mode-icon-img" src="/assets/icons/speaker.png" mode="aspectFit" />
+      </view>
+      <view class="flex-1 mode-copy">
+        <view class="mode-title">我来学习</view>
+        <view class="caption">听长辈发音，选词语</view>
+      </view>
+      <text class="mode-arrow">›</text>
+    </view>
+
+    <view class="mode-tip">长辈选录音，子孙选学习；选错了也能切。</view>
+  </view>
+
+  <block wx:if="{{hasMode}}">
+    <view class="mode-tabs fade-up">
+      <view
+        class="mode-tab {{mode === 'record' ? 'is-active' : ''}}"
+        data-mode="record"
+        bindtap="switchMode"
+      >
+        <image class="mode-tab-icon" src="/assets/icons/mic.png" mode="aspectFit" />
+        <text>录音</text>
+      </view>
+      <view
+        class="mode-tab {{mode === 'learn' ? 'is-active' : ''}}"
+        data-mode="learn"
+        bindtap="switchMode"
+      >
+        <image class="mode-tab-icon" src="/assets/icons/speaker.png" mode="aspectFit" />
+        <text>学习</text>
+      </view>
+    </view>
+
+    <view class="family-progress card-dark fade-up">
+      <view class="row-between">
+        <text class="family-progress-label">题库已录</text>
+        <text class="family-progress-count">
+          {{recordedCount}} / {{totalWords}}
+        </text>
+      </view>
+      <view class="family-track">
+        <view class="family-fill" style="width: {{percent}}%"></view>
+      </view>
+      <view class="family-progress-note" wx:if="{{hasRecordings}}">
+        已经可以听 {{recordedCount}} 个家里的词 · 先家人，再日常
+      </view>
+      <view class="family-progress-note" wx:else>
+        还没有录音，先让长辈录第一条。
+      </view>
+      <button class="primary-btn light family-btn" bindtap="startPrimary">
+        <image
+          wx:if="{{mode === 'record' || !hasRecordings}}"
+          class="btn-icon"
+          src="/assets/icons/mic.png"
+          mode="aspectFit"
+        />
+        <image
+          wx:else
+          class="btn-icon"
+          src="/assets/icons/speaker.png"
+          mode="aspectFit"
+        />
+        <text>{{primaryLabel}}</text>
+      </button>
+    </view>
+
+    <view class="stage-grid">
+      <view class="stage-mini" wx:for="{{stages}}" wx:key="key">
+        <view class="stage-mini-head">
+          <text class="stage-mini-label">{{item.label}}</text>
+          <text class="stage-mini-count">{{item.recorded}}/{{item.total}}</text>
+        </view>
+        <view class="stage-mini-track">
+          <view class="stage-mini-fill" style="width: {{item.percent}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="voice-default" wx:if="{{voices.length > 1}}">
+      <text class="voice-default-label">默认音色</text>
+      <view class="voice-default-chips">
+        <view
+          class="voice-default-chip {{defaultVoiceId === item.id ? 'is-active' : ''}}"
+          wx:for="{{voices}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="chooseDefaultVoice"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view
+      class="family-link-card card fade-up"
       hover-class="card-hover"
       bindtap="openWords"
     >
+      <image class="family-link-icon" src="/assets/icons/book.png" mode="aspectFit" />
       <view class="flex-1">
-        <text class="recent-term">{{item.localTerm}}</text>
-        <text class="recent-meaning">{{item.meaning}}</text>
+        <view class="family-link-title">家庭词库</view>
+        <view class="caption">{{mode === 'record' ? '查看待录词、添加词条或删除' : '听已录的词，看看家里的说法'}}</view>
       </view>
-      <text class="recent-duration">{{item.duration}}s</text>
-      <image
-        class="recent-play"
-        src="/assets/icons/speaker.png"
-        mode="aspectFit"
-      />
+      <text class="family-link-arrow">›</text>
     </view>
-  </view>
 
-  <view class="empty" wx:else>
-    <view class="empty-icon">
-      <image
-        class="empty-icon-img"
-        src="/assets/icons/mic.png"
-        mode="aspectFit"
-      />
+    <button wx:if="{{mode === 'record'}}" class="secondary-btn family-manage-btn" bindtap="manageLibraries">新建与管理家庭词库</button>
+
+    <view class="section-head row-between">
+      <view class="row">
+        <image
+          class="section-icon"
+          src="/assets/icons/book.png"
+          mode="aspectFit"
+        />
+        <text class="title-md">最近录的</text>
+      </view>
+      <text class="caption" wx:if="{{hasRecordings}}">最近 3 条</text>
     </view>
-    <view class="title-md">还没有录音</view>
-    <view class="caption">让长辈先录第一个词，子孙就能开始听了。</view>
-    <button class="primary-btn empty-btn" bindtap="startRecording">
-      <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" />
-      <text>去录音</text>
-    </button>
-  </view>
 
-  <button class="reset-btn" bindtap="resetFamily">清空本地家庭数据</button>
-  <view class="family-note">
-    本地原型 · 录音只保存在这台手机 · 正式版会加密同步到家庭云空间
-  </view>
+    <view class="card recent-card" wx:if="{{hasRecordings}}">
+      <view
+        class="recent-row"
+        wx:for="{{recent}}"
+        wx:key="id"
+        hover-class="card-hover"
+        bindtap="openWords"
+      >
+        <view class="flex-1">
+          <text class="recent-term">{{item.localTerm}}</text>
+          <text class="recent-meaning">{{item.meaning}}</text>
+        </view>
+        <text class="recent-duration">{{item.duration}}s</text>
+        <image
+          class="recent-play"
+          src="/assets/icons/speaker.png"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+
+    <view class="empty" wx:else>
+      <view class="empty-icon">
+        <image
+          class="empty-icon-img"
+          src="/assets/icons/mic.png"
+          mode="aspectFit"
+        />
+      </view>
+      <view class="title-md">还没有录音</view>
+      <view class="caption">让长辈先录第一个词，子孙就能开始听了。</view>
+    </view>
+
+    <button class="reset-btn" bindtap="resetFamily">清空本地家庭数据</button>
+    <view class="family-note">
+      本地原型 · 录音只保存在这台手机 · 正式版会加密同步到家庭云空间
+    </view>
+  </block>
 </view>

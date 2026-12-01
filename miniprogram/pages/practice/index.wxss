@@ -67,14 +67,6 @@
   color: var(--jade);
 }
 
-.reading {
-  display: block;
-  margin-top: 12rpx;
-  font-size: 26rpx;
-  letter-spacing: 2rpx;
-  color: var(--jade);
-}
-
 .prompt {
   display: block;
   margin-top: 32rpx;
