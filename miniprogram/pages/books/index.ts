@@ -70,6 +70,10 @@ Page({
   },
 
   recordFirst() {
+    if (this.data.family && this.data.family.lockedText === '先建词库') {
+      wx.navigateTo({ url: '/pages/family-library/index' });
+      return;
+    }
     wx.navigateTo({ url: '/pages/family-record/index' });
   },
 

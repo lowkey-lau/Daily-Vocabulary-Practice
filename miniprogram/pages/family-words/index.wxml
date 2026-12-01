@@ -24,7 +24,7 @@
         </view>
       </view>
     </view>
-    <button class="secondary-btn catalog-action" wx:if="{{isRecorder}}" bindtap="addWord">＋ 添加词条</button>
+    <button class="secondary-btn catalog-action" wx:if="{{isRecorder}}" bindtap="addWord">{{libraries.length ? '＋ 添加词条' : '＋ 新建词库'}}</button>
     <button class="text-btn" bindtap="openManager">{{isRecorder ? '管理词库' : '查看词库'}}</button>
   </view>
   <input class="catalog-search" value="{{keyword}}" bindinput="onSearch" maxlength="120" placeholder="找词语、本地说法或意思" />
@@ -52,14 +52,16 @@
       </view>
       <view wx:if="{{isRecorder}}" class="word-footer">
         <text class="rerecord-btn" data-id="{{item.id}}" bindtap="rerecord">{{item.recorded ? '重录' : '去录音'}}</text>
-        <text wx:if="{{item.recorded}}" class="delete-btn" data-id="{{item.id}}" bindtap="removeAudio">删除录音</text>
-        <text class="delete-btn" data-id="{{item.id}}" bindtap="remove">删除词条</text>
+        <text wx:if="{{item.recorded}}" class="audio-delete-btn" data-id="{{item.id}}" bindtap="removeAudio">删除语音</text>
+        <text class="word-delete-btn" data-id="{{item.id}}" bindtap="remove">删除词条</text>
       </view>
     </view>
   </view>
   <view class="empty" wx:else>
     <view class="title-md">{{keyword ? '没有找到这个词' : isRecorder ? '词库还是空的' : '这里还没有录音'}}</view>
-    <view class="caption">{{keyword ? '换个词试试，或清空搜索。' : isRecorder ? '先添加几个家里的词，再让长辈录音。' : '录入者录好后，就能在这里听了。'}}</view>
+    <view class="caption">
+      {{keyword ? '换个词试试，或清空搜索。' : isRecorder ? (libraries.length ? '先添加几个家里的词，再让长辈录音。' : '先新建一本家庭词库，可以从模板开始。') : '录入者录好后，就能在这里听了。'}}
+    </view>
   </view>
   <button class="primary-btn add-btn" wx:if="{{isRecorder && totalWords}}" bindtap="goRecord">
     <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" /><text>继续录音</text>

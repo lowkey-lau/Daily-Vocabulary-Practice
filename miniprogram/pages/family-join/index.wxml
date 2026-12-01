@@ -1,0 +1,30 @@
+<view class="page family-join-page">
+  <view class="join-card card fade-up">
+    <image class="join-icon" src="/assets/icons/house.png" mode="aspectFit" />
+    <view class="join-title">
+      {{status === 'success' ? '已加入家庭组' : status === 'error' ? '没有加入成功' : '正在加入家庭组'}}
+    </view>
+    <view class="caption join-message">{{message}}</view>
+
+    <view class="join-loading" wx:if="{{status === 'joining'}}">
+      <view class="loading-dot"></view>
+      <view class="loading-dot loading-dot-2"></view>
+      <view class="loading-dot loading-dot-3"></view>
+    </view>
+
+    <button
+      wx:if="{{status === 'error'}}"
+      class="primary-btn join-btn"
+      bindtap="retry"
+    >
+      再试一次
+    </button>
+    <button
+      wx:if="{{status === 'error'}}"
+      class="secondary-btn join-btn"
+      bindtap="goFamily"
+    >
+      先回家庭页
+    </button>
+  </view>
+</view>

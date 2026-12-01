@@ -56,7 +56,9 @@ function buildBooks(): BookSummary[] {
       title: '家庭口音词书',
       subtitle: familyTotal
         ? `已录 ${familyTotal} 个词 · 听音选词`
-        : '至少录 1 条才能开始',
+        : family.stages.length
+        ? '已建家庭词库 · 先录 1 条'
+        : '先建家庭词库，再录 1 条',
       description: '长辈按自家口音录词，子孙听音选词。',
       cover: '家',
       totalWords: familyTotal,
@@ -65,7 +67,7 @@ function buildBooks(): BookSummary[] {
         ? Math.round((familyLearned / familyTotal) * 100)
         : 0,
       available: familyTotal > 0,
-      lockedText: '先录 1 条',
+      lockedText: family.stages.length ? '先录 1 条' : '先建词库',
       recordedTotal: family.totalWords,
       isSelected: false,
       isRecommended: false,

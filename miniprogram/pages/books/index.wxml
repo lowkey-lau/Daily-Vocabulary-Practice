@@ -69,7 +69,7 @@
         <text class="pill pill-muted" wx:else>待录入</text>
       </view>
       <view class="caption book-desc">
-        {{family.available ? family.subtitle : '长辈先录 1 条，子孙就能开始听。'}}
+        {{family.subtitle}}
       </view>
       <view class="book-bar-row" wx:if="{{family.available}}">
         <view class="progress-track flex-1">
@@ -98,7 +98,7 @@
       </button>
       <button wx:else class="secondary-btn book-btn" catchtap="recordFirst">
         <image class="btn-icon" src="/assets/icons/mic.png" mode="aspectFit" />
-        <text>先录 1 条</text>
+        <text>{{family.lockedText}}</text>
       </button>
     </view>
   </view>

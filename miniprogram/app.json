@@ -13,12 +13,13 @@
     "pages/family-record/index",
     "pages/family-words/index",
     "pages/family-practice/index",
-    "pages/family-library/index"
+    "pages/family-library/index",
+    "pages/family-join/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#0E4F4A",
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "拾乡音",
+    "navigationBarTitleText": "词忆",
     "backgroundColor": "#F6F0E4",
     "backgroundTextStyle": "dark"
   },

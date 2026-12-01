@@ -62,13 +62,13 @@
         class="secondary-btn select-btn"
         catchtap="recordFirst"
       >
-        先录 1 条
+        {{item.lockedText}}
       </button>
     </view>
   </view>
 
   <view class="select-note">
-    家庭词书需要长辈先录 1 条；录完会出现在这里。
+    家庭词书需要先建词库并录 1 条；录完会出现在这里。
   </view>
 
   <button class="text-btn select-main" bindtap="useMain">

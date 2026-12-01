@@ -12,6 +12,54 @@
     <view class="caption family-sub">{{hometown}} · 家里的说法</view>
   </view>
 
+  <view class="cloud-family-card card fade-up" wx:if="{{!cloudFamily}}">
+    <view class="cloud-family-head">
+      <view class="flex-1">
+        <view class="title-md">先创建一个家庭组</view>
+        <view class="caption">创建后邀请家人，大家共享同一套家庭词库。</view>
+      </view>
+      <image class="cloud-family-icon" src="/assets/icons/house.png" mode="aspectFit" />
+    </view>
+    <button class="primary-btn cloud-btn" bindtap="createFamilyAction">创建家庭组</button>
+  </view>
+
+  <view class="cloud-family-card card fade-up" wx:else>
+    <view class="row-between">
+      <view class="flex-1">
+        <view class="title-md">{{cloudFamily.name}}</view>
+        <view class="caption">家庭组 · {{cloudFamily.memberCount}} 位成员</view>
+      </view>
+      <text class="pill pill-light">{{cloudFamily.role === 'admin' ? '管理员' : '家庭成员'}}</text>
+    </view>
+    <view class="cloud-actions" wx:if="{{cloudFamily.role === 'admin'}}">
+      <button wx:if="{{cloudFamily.inviteToken}}" class="primary-btn cloud-btn" open-type="share">邀请家人</button>
+      <button class="secondary-btn cloud-btn" bindtap="refreshInviteAction">刷新邀请</button>
+    </view>
+    <view class="cloud-note" wx:if="{{cloudFamily.role === 'admin'}}">
+      分享卡片 7 天有效，家人点开自动加入。
+    </view>
+    <view class="family-members">
+      <view class="row-between members-heading">
+        <text class="members-title">家庭成员 · {{cloudFamily.memberCount}}</text>
+        <button class="text-btn members-refresh" loading="{{membersLoading}}" disabled="{{membersLoading}}" bindtap="refreshCloud">{{membersLoading ? '刷新中' : '刷新名单'}}</button>
+      </view>
+      <view class="members-status" wx:if="{{membersError}}">{{membersError}}</view>
+      <view class="member-row" wx:for="{{familyMembers}}" wx:key="id">
+        <view class="member-avatar">{{item.role === 'admin' ? '家' : '人'}}</view>
+        <view class="flex-1 member-copy">
+          <view class="member-name">{{item.name}}<text class="member-self" wx:if="{{item.isSelf}}">我</text></view>
+          <view class="member-date">{{item.joinedLabel}}</view>
+        </view>
+        <text class="member-role {{item.role === 'admin' ? 'is-admin' : ''}}">{{item.role === 'admin' ? '管理员' : '家庭成员'}}</text>
+      </view>
+      <view class="members-status" wx:if="{{!familyMembers.length && !membersError}}">{{membersLoading ? '正在获取成员名单…' : '暂时没有获取到名单，请刷新重试。'}}</view>
+    </view>
+    <text class="text-btn cloud-simulate" wx:if="{{cloudFamily.role === 'admin'}}" bindtap="simulateJoin">
+      模拟家人加入 ›
+    </text>
+    <view class="cloud-note" wx:else>你已加入这个家庭组，可以和家人一起录入、学习。</view>
+  </view>
+
   <view class="mode-choose fade-up" wx:if="{{!hasMode}}">
     <view class="mode-choose-title">今天想做什么？</view>
     <view class="caption mode-choose-sub">选一次，之后会记住；随时能切换。</view>
@@ -84,7 +132,10 @@
       <view class="family-track">
         <view class="family-fill" style="width: {{percent}}%"></view>
       </view>
-      <view class="family-progress-note" wx:if="{{hasRecordings}}">
+      <view class="family-progress-note" wx:if="{{!hasLibraries}}">
+        先建一本家庭词库，可以从模板开始。
+      </view>
+      <view class="family-progress-note" wx:elif="{{hasRecordings}}">
         已经可以听 {{recordedCount}} 个家里的词 · 先家人，再日常
       </view>
       <view class="family-progress-note" wx:else>

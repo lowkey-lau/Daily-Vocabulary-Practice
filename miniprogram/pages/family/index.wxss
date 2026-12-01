@@ -368,3 +368,66 @@
   line-height: 1.6;
   color: #a39a8c;
 }
+
+.cloud-family-card {
+  margin-bottom: 22rpx;
+  padding: 26rpx;
+}
+
+.cloud-family-head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.cloud-family-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-left: 18rpx;
+  flex-shrink: 0;
+}
+
+.cloud-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.cloud-btn {
+  flex: 1;
+  height: 76rpx;
+  padding: 0;
+  border-radius: 22rpx;
+  font-size: 26rpx;
+  line-height: 76rpx;
+}
+
+.cloud-note {
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cloud-simulate {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+}
+
+.family-members {
+  margin-top: 26rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--line);
+}
+
+.members-title { font-size: 26rpx; font-weight: 600; }
+.members-refresh { padding: 12rpx 0 12rpx 16rpx; font-size: 22rpx; }
+.members-status { padding: 12rpx 0; color: var(--muted); font-size: 22rpx; }
+.member-row { display: flex; align-items: center; gap: 18rpx; padding: 20rpx 0; }
+.member-row + .member-row { border-top: 2rpx solid var(--line); }
+.member-avatar { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 68rpx; height: 68rpx; border-radius: 22rpx; background: var(--jade-soft); color: var(--jade); font-size: 28rpx; }
+.member-copy { min-width: 0; }
+.member-name { font-size: 28rpx; font-weight: 600; overflow-wrap: anywhere; }
+.member-self { margin-left: 12rpx; font-size: 20rpx; color: var(--jade); font-weight: 400; }
+.member-date { margin-top: 4rpx; font-size: 21rpx; color: var(--muted); }
+.member-role { flex-shrink: 0; font-size: 21rpx; color: var(--muted); }
+.member-role.is-admin { color: var(--jade); }

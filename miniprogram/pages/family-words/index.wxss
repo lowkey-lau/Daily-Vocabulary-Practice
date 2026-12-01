@@ -146,7 +146,8 @@
 }
 
 .rerecord-btn,
-.delete-btn {
+.audio-delete-btn,
+.word-delete-btn {
   display: inline-flex;
   align-items: center;
   min-height: 48rpx;
@@ -161,9 +162,15 @@
   color: var(--jade);
 }
 
-.delete-btn {
-  background: var(--coral-soft);
-  color: var(--coral);
+.audio-delete-btn {
+  background: #fdf1dc;
+  color: #9a6614;
+}
+
+.word-delete-btn {
+  background: var(--coral);
+  color: #fffdf8;
+  font-weight: 600;
 }
 
 .empty {

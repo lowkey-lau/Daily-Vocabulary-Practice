@@ -1,5 +1,6 @@
 import {
-  getFamilyLibraries, getFamilyWords, getRecordedWords, getFamilyMode,
+  FamilyTemplate,
+  getFamilyLibraries, getFamilyWords, getFamilyTemplates, getRecordedWords, getFamilyMode,
   setFamilyMode, saveFamilyLibrary, removeFamilyLibrary,
 } from '../../services/family-store';
 import { selectBook } from '../../services/store';
@@ -7,7 +8,7 @@ import { selectBook } from '../../services/store';
 type LibraryRow = { id: string; title: string; total: number; recorded: number; percent: number };
 
 Page({
-  data: { libraries: [] as LibraryRow[], isRecorder: false },
+  data: { libraries: [] as LibraryRow[], templates: [] as FamilyTemplate[], isRecorder: false },
 
   onShow() {
     wx.setNavigationBarTitle({ title: '家庭词库管理' });
@@ -18,6 +19,7 @@ Page({
     const recordedIds = new Set(getRecordedWords().map((word) => word.id));
     this.setData({
       isRecorder: getFamilyMode() === 'record',
+      templates: getFamilyTemplates(),
       libraries: getFamilyLibraries().map((book) => {
         const words = getFamilyWords(book.id);
         const recorded = words.filter((word) => recordedIds.has(word.id)).length;
@@ -44,6 +46,40 @@ Page({
           if (!book) wx.navigateTo({ url: `/pages/family-words/index?libraryId=${encodeURIComponent(saved.id)}` });
           else wx.showToast({ title: '名称已更新', icon: 'none' });
         } catch (error) { wx.showToast({ title: error instanceof Error ? error.message : '保存失败，请重试', icon: 'none' }); }
+      },
+    });
+  },
+
+  createFromTemplate(event: WechatMiniprogram.TouchEvent) {
+    if (getFamilyMode() !== 'record') return;
+    const template = this.data.templates.find(
+      (item) => item.id === event.currentTarget.dataset.id
+    );
+    if (!template) return;
+    wx.showModal({
+      title: '从模板新建词库',
+      editable: true,
+      content: template.title,
+      placeholderText: '给词库起个名字',
+      confirmText: '创建',
+      success: (res) => {
+        if (!res.confirm) return;
+        try {
+          const saved = saveFamilyLibrary(
+            res.content || template.title,
+            undefined,
+            template.id
+          );
+          this.refresh();
+          wx.navigateTo({
+            url: `/pages/family-words/index?libraryId=${encodeURIComponent(saved.id)}`,
+          });
+        } catch (error) {
+          wx.showToast({
+            title: error instanceof Error ? error.message : '创建失败，请重试',
+            icon: 'none',
+          });
+        }
       },
     });
   },

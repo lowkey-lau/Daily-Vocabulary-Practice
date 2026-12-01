@@ -203,7 +203,7 @@ Page({
     if (!word) return;
     wx.showModal({
       title: '删除词条',
-      content: `删除「${word.term}」？${word.recorded ? '这个词的所有音色和旧版本录音也会一起删除。' : ''}${word.custom ? '' : '主词书里的内置词不受影响。'}`,
+      content: `删除「${word.term}」？${word.recorded ? '这个词的所有音色和旧版本语音也会一起删除。' : ''}${word.custom ? '' : '主词书里的内置词不受影响。'}`,
       confirmText: '删除', confirmColor: '#DF6747',
       success: (res) => {
         if (!res.confirm) return;
@@ -216,7 +216,7 @@ Page({
   removeAudio(event: WechatMiniprogram.TouchEvent) {
     if (getFamilyMode() !== 'record') return;
     const id = event.currentTarget.dataset.id as string;
-    wx.showModal({ title: '删除录音', content: '删除这个词的所有音色和旧版本录音？词条会保留，可以重新录音。',
+    wx.showModal({ title: '删除语音', content: '删除这个词的所有音色和旧版本语音？词条会保留，可以重新录音。',
       confirmText: '删除', confirmColor: '#DF6747', success: (res) => {
         if (!res.confirm || getFamilyMode() !== 'record') return;
         this.stopPlayback(); removeRecording(id); this.refresh();

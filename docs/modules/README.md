@@ -7,7 +7,7 @@
 | 核心学习 / 总 PRD | [../PRD.md](../PRD.md) | v0.8 | 每日建议、看词选义、结果、统计、错词本 |
 | 家庭口音词库 | [family-accent.md](./family-accent.md) | 本地原型 | 长辈录音、家庭词库、听音练习 |
 | 内容管线 | [content-pipeline.md](./content-pipeline.md) | 已接入 | 117 词三阶段、HSK 参考、拼音、许可 |
-| 品牌与上线 | [brand-release.md](./brand-release.md) | 注册中 | 词忆小工具（App 内暂用拾乡音）、头像、介绍、类目、备案 |
+| 品牌与上线 | [brand-release.md](./brand-release.md) | 注册中 | 词忆、头像、介绍、类目、备案 |
 | 商业化 | [monetization.md](./monetization.md) | 后期规划 | 免费核心、内容包、纪念册、云空间 |
 | 技术架构 | [../PRD.md](../PRD.md) 第 13 节 | 本地 Demo | 原生小程序 + TypeScript；云端待定 |
 | 合规 | [../PRD.md](../PRD.md) 第 14 节 | 待办 | 备案、类目、隐私、未成年 |

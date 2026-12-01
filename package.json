@@ -6,6 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "check:family": "node scripts/check-family-catalog.cjs",
+    "check:family-members": "node scripts/check-family-members.cjs",
     "fetch:hsk": "node scripts/fetch-hsk.mjs",
     "build:words": "node scripts/build-words.mjs"
   },

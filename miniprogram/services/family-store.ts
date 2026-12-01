@@ -4,8 +4,8 @@ import {
   removeFamilyCatalogLibrary, removeFamilyCatalogWord, resetFamilyCatalog,
 } from './family-catalog';
 export {
-  FamilyMode, FamilyLibrary, FamilyWord, getFamilyMode, setFamilyMode, clearFamilyMode,
-  getFamilyLibraries, getFamilyWords, findFamilyWord, saveFamilyLibrary, addFamilyWord,
+  FamilyMode, FamilyLibrary, FamilyWord, FamilyTemplate, getFamilyMode, setFamilyMode, clearFamilyMode,
+  getFamilyLibraries, getFamilyWords, getFamilyTemplates, findFamilyWord, saveFamilyLibrary, addFamilyWord,
 } from './family-catalog';
 
 const STORAGE_KEY = 'family_demo_v5';
